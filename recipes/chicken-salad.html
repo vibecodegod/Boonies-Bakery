@@ -1,0 +1,113 @@
+<!--
+  chicken-salad.html — content file for "Chicken Salad". Categorized as savory.
+  Loaded by /recipe-shell.html via #chicken-salad. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chicken Salad</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "chicken-salad",
+  "title": "Chicken Salad",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Hand-mixer-shredded with ranch and adobo",
+  "kicker": "Lunch deli energy",
+  "tagline": "Hand-mixer-shredded with ranch and adobo — the deli scoop you wish was in your fridge.",
+  "totalTime": "~45 minutes",
+  "yield": "Serves 4",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "doneness",
+    "temp-probe",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 4,
+      "min": 2,
+      "max": 10
+    },
+    "doneness": {
+      "default": "just-cooked",
+      "levels": [
+        {
+          "id": "just-cooked",
+          "label": "Just-cooked",
+          "detail": "Juicy, fully cooked. 165°F."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "Not recommended",
+      "fridgeTip": "Mayo-based — keep cold.",
+      "freezerTip": "Mayo separates on thaw."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Plate"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="80" rx="98" ry="32" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="80" rx="78" ry="22" fill="#F5EBDC" stroke="#7E4A2E" stroke-width="2"/><ellipse cx="120" cy="78" rx="44" ry="14" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="1.5"/><g fill="#9C5E5E" opacity="0.5"><circle cx="88" cy="74.75" r="1.2"/><circle cx="104" cy="74.5" r="1.2"/><circle cx="120" cy="74.25" r="1.2"/><circle cx="136" cy="74" r="1.2"/><circle cx="152" cy="78" r="1.2"/></g><path d="M82 88 Q90 84, 98 88 Q106 84, 114 88" stroke="#94B388" stroke-width="1.5" fill="none"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 rotisserie chicken",
+  "1/2 cup chicken stock",
+  "1 packet ranch seasoning",
+  "1 jar mayo",
+  "1/3 cup sour cream",
+  "1 red onion, finely diced",
+  "4 celery stalks, finely diced",
+  "Onion powder",
+  "Garlic powder",
+  "Adobo seasoning",
+  "Sweet relish",
+  "Dijon mustard"
+];
+
+  const STEPS_SIMPLE = [
+  "Preheat to 350°F.",
+  "Shred the chicken and place in a baking dish.",
+  "Add about 1/2 cup chicken stock and toss to coat.",
+  "Cover tightly with foil and bake 20–25 minutes until juicy.",
+  "Transfer to a bowl and shred fine with a hand mixer or stand mixer.",
+  "Add the rest of the ingredients; mix and adjust to taste."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#chicken-salad">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#chicken-salad">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

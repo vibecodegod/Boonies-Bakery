@@ -1,0 +1,115 @@
+<!--
+  snowballs.html — content file for "Snowballs". Categorized as sweet.
+  Loaded by /recipe-shell.html via #snowballs. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snowballs</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "snowballs",
+  "title": "Snowballs",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Pecan tea-cake cookies rolled in powdered sugar",
+  "kicker": "Holiday tin essential",
+  "tagline": "Pecan tea cakes rolled in two snowstorms of powdered sugar — holiday-tin essential.",
+  "totalTime": "~1 hour",
+  "yield": "~24 cookies",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "bake-color",
+    "mixer-method",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 24,
+      "min": 6,
+      "max": 48,
+      "step": 2
+    },
+    "mixer-method": {
+      "methods": [
+        {
+          "id": "hand",
+          "label": "Hand mixer",
+          "time": "2–3 min",
+          "tip": "Plenty of muscle for soft butter."
+        },
+        {
+          "id": "stand",
+          "label": "Stand mixer (paddle)",
+          "time": "1–2 min",
+          "tip": "Don't over-cream — keep it tender."
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "5 days",
+      "freezer": "2 months",
+      "fridgeTip": "Re-roll in powdered sugar to refresh.",
+      "freezerTip": "Freeze undusted; sugar them after thawing."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Plate"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="80" rx="98" ry="32" fill="#F5EBDC" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="80" rx="78" ry="22" fill="#F5EBDC" stroke="#7E4A2E" stroke-width="2"/><g><circle cx="60" cy="72" r="14" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><circle cx="57" cy="69" r="3" fill="#FBF5E8"/><circle cx="90" cy="80" r="14" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><circle cx="87" cy="77" r="3" fill="#FBF5E8"/><circle cx="120" cy="72" r="14" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><circle cx="117" cy="69" r="3" fill="#FBF5E8"/><circle cx="150" cy="80" r="14" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><circle cx="147" cy="77" r="3" fill="#FBF5E8"/><circle cx="180" cy="72" r="14" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><circle cx="177" cy="69" r="3" fill="#FBF5E8"/></g></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 cup unsalted butter, softened",
+  "1/2 cup powdered sugar",
+  "1 teaspoon vanilla",
+  "2 cups flour",
+  "1/8 teaspoon salt",
+  "2 cups finely chopped pecans",
+  "1.5 cups powdered sugar, for rolling"
+];
+
+  const STEPS_SIMPLE = [
+  "Preheat oven to 325°F.",
+  "With an electric mixer, beat butter with 1/2 cup powdered sugar.",
+  "Add the vanilla.",
+  "In a separate bowl, combine flour, salt, and nuts.",
+  "Stir into the sugar/butter mixture.",
+  "Roll into 1-inch balls.",
+  "Place on a cookie sheet; bake 15 minutes.",
+  "While hot, roll in powdered sugar; set aside.",
+  "When cool, roll again in powdered sugar."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#snowballs">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#snowballs">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

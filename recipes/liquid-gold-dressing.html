@@ -1,0 +1,99 @@
+<!--
+  liquid-gold-dressing.html — content file for "Liquid Gold Dressing". Categorized as savory.
+  Loaded by /recipe-shell.html via #liquid-gold-dressing. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Liquid Gold Dressing</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "liquid-gold-dressing",
+  "title": "Liquid Gold Dressing",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "House dressing for any salad",
+  "kicker": "Mason jar, shake, done",
+  "tagline": "A mason jar, a vigorous shake, and every salad in your week is solved.",
+  "totalTime": "5 minutes",
+  "yield": "~1.5 cups",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cups",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 6,
+      "step": 0.5
+    },
+    "marinade": {
+      "protein": "rest",
+      "start": 0.5
+    },
+    "spice-level": {
+      "default": 1
+    },
+    "storage": {
+      "fridge": "2 weeks",
+      "freezer": "Not recommended",
+      "fridgeTip": "Shake before each use.",
+      "freezerTip": "Olive oil texture suffers — keep in the fridge."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Jar"><ellipse cx="120" cy="124" rx="50" ry="4" fill="rgba(74,58,42,0.12)"/><rect x="84" y="22" width="72" height="14" rx="3" fill="#7E4A2E" stroke="#4A3A2A" stroke-width="2.5"/><path d="M82 36 L82 110 Q82 120, 92 120 L148 120 Q158 120, 158 110 L158 36 Z" fill="#FBF5E8" stroke="#8E6A22" stroke-width="3" stroke-linejoin="round"/><rect x="86" y="50" width="68" height="60" fill="#F4DC9A" opacity="0.9"/><rect x="92" y="68" width="56" height="22" rx="2" fill="#FBF5E8" stroke="#8E6A22" stroke-width="1.5"/><text x="120" y="84" font-family="Caveat, cursive" font-size="13" text-anchor="middle" fill="#8E6A22" font-weight="700">gold</text></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 cup good olive oil",
+  "1/2 cup or less white wine vinegar",
+  "1 tablespoon Dijon mustard",
+  "1 tablespoon honey",
+  "1 small shallot, finely diced",
+  "1 packet stevia"
+];
+
+  const STEPS_SIMPLE = [
+  "Add everything to a mason jar and shake vigorously.",
+  "Taste and adjust.",
+  "Use on every and any salad."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#liquid-gold-dressing">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#liquid-gold-dressing">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

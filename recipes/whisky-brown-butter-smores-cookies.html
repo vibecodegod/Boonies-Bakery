@@ -1,0 +1,122 @@
+<!--
+  whisky-brown-butter-smores-cookies.html — content file for "Whisky Brown Butter S'mores Cookies". Categorized as sweet.
+  Loaded by /recipe-shell.html via #whisky-brown-butter-smores-cookies. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Whisky Brown Butter S'mores Cookies</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "whisky-brown-butter-smores-cookies",
+  "title": "Whisky Brown Butter S'mores Cookies",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Graham cracker crumbs, dark chocolate, fluff, and a glug of whisky",
+  "kicker": "Campfire energy, kitchen execution",
+  "tagline": "Graham crumb crackle, whisky-warm dough, and a melted-marshmallow drift.",
+  "totalTime": "~2 hours + overnight chill",
+  "yield": "~12 cookies",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "brown-butter",
+    "pan-bang",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 12,
+      "min": 4,
+      "max": 48,
+      "step": 2
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "8 hr",
+          "sec": 28800
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "4 days",
+      "freezer": "3 months",
+      "fridgeTip": "Wrap individually if stacking.",
+      "freezerTip": "Dough balls or baked — both freeze well."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cookie"><ellipse cx="120" cy="124" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><circle cx="120" cy="74" r="48" fill="#C28867" stroke="#7E4A2E" stroke-width="3"/><circle cx="120" cy="74" r="44" fill="none" stroke="#7E4A2E" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/><circle cx="92" cy="62" r="6" fill="#3A1F0F"/><circle cx="120" cy="68" r="7" fill="#FBF5E8"/><circle cx="148" cy="60" r="6" fill="#7E4A2E"/><circle cx="106" cy="84" r="5" fill="#FBF5E8"/><circle cx="138" cy="86" r="6" fill="#3A1F0F"/><circle cx="160" cy="76" r="5" fill="#7E4A2E"/><circle cx="80" cy="80" r="5" fill="#FBF5E8"/><ellipse cx="120" cy="64" rx="20" ry="6" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="1.2"/><path d="M44 36 Q48 28, 54 32" stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M192 30 Q196 22, 202 26" stroke="#E5BFBF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "3/4 cup unsalted butter (browned)",
+  "1 cup bread flour",
+  "3/4 cup all-purpose flour",
+  "1/2 cup graham cracker crumbs",
+  "3/4 teaspoon baking soda",
+  "1 teaspoon salt",
+  "1 cup dark brown sugar",
+  "1/4 cup white sugar",
+  "1 egg",
+  "1 yolk",
+  "1/4 teaspoon whisky",
+  "1 teaspoon vanilla extract",
+  "1/2 cup chopped dark chocolate",
+  "~1/2 cup marshmallow fluff"
+];
+
+  const STEPS_SIMPLE = [
+  "Brown the butter; let it cool.",
+  "Whisk together flours, graham crumbs, baking soda, and salt.",
+  "Combine cooled brown butter with both sugars. Add egg, yolk, whisky, and vanilla; beat 2 minutes until fluffy and thick.",
+  "Fold in dry ingredients and chopped dark chocolate just until combined.",
+  "Fold in marshmallow fluff so large streaks remain.",
+  "Scoop into 1.5-tablespoon balls; chill overnight.",
+  "Preheat to 350°F. Pull dough out 10 minutes before baking. Line a sheet with parchment, bake 8 minutes until edges are golden, smack the pan against the counter."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#whisky-brown-butter-smores-cookies">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#whisky-brown-butter-smores-cookies">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

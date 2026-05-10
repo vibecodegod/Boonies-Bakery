@@ -1,0 +1,123 @@
+<!--
+  cheeseburger-sliders.html — content file for "Cheeseburger Sliders". Categorized as savory.
+  Loaded by /recipe-shell.html via #cheeseburger-sliders. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cheeseburger Sliders</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "cheeseburger-sliders",
+  "title": "Cheeseburger Sliders",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "King's Hawaiian rolls, brushed with garlic butter",
+  "kicker": "Sunday-game energy",
+  "tagline": "Twelve King's Hawaiian rolls, one tray of glory, and a shameless brush of garlic butter.",
+  "totalTime": "~45 minutes",
+  "yield": "12 sliders",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "doneness",
+    "temp-probe",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "sliders",
+      "default": 12,
+      "min": 6,
+      "max": 24
+    },
+    "doneness": {
+      "default": "well",
+      "levels": [
+        {
+          "id": "medium",
+          "label": "Medium",
+          "detail": "Pink in middle. ~140°F."
+        },
+        {
+          "id": "medium-well",
+          "label": "Medium-well",
+          "detail": "Just a hint of pink. ~150°F."
+        },
+        {
+          "id": "well",
+          "label": "Well done",
+          "detail": "No pink. ~160°F+ (food-safe for ground meat)."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "ground"
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "2 months",
+      "fridgeTip": "Reheat covered at 350°F so cheese re-melts.",
+      "freezerTip": "Wrap in foil; reheat from frozen at 350°F."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Loaf"><ellipse cx="120" cy="124" rx="100" ry="5" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="80" rx="100" ry="32" fill="#E9C387" stroke="#7E4A2E" stroke-width="3"/><g stroke="#7E4A2E" stroke-width="2" fill="none" stroke-linecap="round"><path d="M30 80 Q42 64, 56 80 Q70 96, 84 80 Q98 64, 112 80 Q126 96, 140 80 Q154 64, 168 80 Q182 96, 196 80 Q205 70, 210 80"/></g><ellipse cx="120" cy="74" rx="78" ry="6" fill="#FBF5E8" opacity="0.4"/><g stroke="#8E6A22" stroke-width="1" fill="none"><path d="M60 56 L60 90"/><path d="M100 56 L100 90"/><path d="M140 56 L140 90"/><path d="M180 56 L180 90"/></g><path d="M28 90 Q30 88, 32 90 Q120 110, 212 90 Q210 88, 212 90" stroke="#7E4A2E" stroke-width="1.5" fill="none"/><g fill="#94B388" opacity="0.6"><circle cx="80" cy="68" r="2"/><circle cx="120" cy="68" r="2"/><circle cx="160" cy="68" r="2"/></g></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "12-count King's Hawaiian rolls",
+  "1 lb ground beef",
+  "1/2 onion, diced",
+  "1 packet Lipton onion soup mix",
+  "1/4 cup mayo",
+  "3/4 cup shredded cheese",
+  "Sliced American cheese",
+  "Sliced dill pickles",
+  "1 tablespoon melted butter",
+  "Garlic powder"
+];
+
+  const STEPS_SIMPLE = [
+  "Heat oven to 350°F.",
+  "Sauté the onion in a little oil until translucent.",
+  "Add the beef and brown it through.",
+  "Stir in the soup mix, then the mayo and shredded cheese.",
+  "Halve the sheet of rolls horizontally. Place the bottom on greased foil on a sheet pan, spread the meat mixture evenly, top with sliced cheese and pickles, then close with the tops.",
+  "Brush the tops with melted butter mixed with garlic powder.",
+  "Cover and bake 30 minutes. Slice and serve with potato salad or sweet potato fries."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#cheeseburger-sliders">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#cheeseburger-sliders">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

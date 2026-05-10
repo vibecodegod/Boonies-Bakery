@@ -1,0 +1,124 @@
+<!--
+  dark-chocolate-pb-fluff-cookies.html — content file for "Dark Chocolate + Peanut Butter + Marshmallow Fluff Cookies". Categorized as sweet.
+  Loaded by /recipe-shell.html via #dark-chocolate-pb-fluff-cookies. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark Chocolate + Peanut Butter + Marshmallow Fluff Cookies</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "dark-chocolate-pb-fluff-cookies",
+  "title": "Dark Chocolate + Peanut Butter + Marshmallow Fluff Cookies",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Black cacao dough swirled with PB and pillows of fluff",
+  "kicker": "A campfire in a cookie",
+  "tagline": "Pitch-black cocoa dough swirled with peanut butter and pillows of marshmallow fluff.",
+  "totalTime": "~2 hours + overnight chill",
+  "yield": "~12 cookies",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "brown-butter",
+    "pan-bang",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 12,
+      "min": 4,
+      "max": 48,
+      "step": 2
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "8 hr",
+          "sec": 28800
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "5 days",
+      "freezer": "3 months",
+      "fridgeTip": "In a sealed tin so the fluff doesn't dry.",
+      "freezerTip": "Best frozen as scooped dough balls."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cookie"><ellipse cx="120" cy="124" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><circle cx="120" cy="74" r="48" fill="#3A1F0F" stroke="#1A0F08" stroke-width="3"/><circle cx="120" cy="74" r="44" fill="none" stroke="#1A0F08" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/><circle cx="92" cy="62" r="6" fill="#FBF5E8"/><circle cx="120" cy="68" r="7" fill="#F4DC9A"/><circle cx="148" cy="60" r="6" fill="#FBF5E8"/><circle cx="106" cy="84" r="5" fill="#F4DC9A"/><circle cx="138" cy="86" r="6" fill="#FBF5E8"/><circle cx="160" cy="76" r="5" fill="#FBF5E8"/><circle cx="80" cy="80" r="5" fill="#F4DC9A"/><path d="M88 84 Q104 76, 120 84 Q136 92, 152 84" stroke="#FBF5E8" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M44 36 Q48 28, 54 32" stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M192 30 Q196 22, 202 26" stroke="#E5BFBF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "3/4 cup unsalted butter (browned)",
+  "1 cup dark brown sugar",
+  "1/4 cup white sugar",
+  "1 large egg",
+  "1 large yolk",
+  "1 tablespoon vanilla extract",
+  "1 cup all-purpose flour",
+  "1/2 cup bread flour",
+  "2 tablespoons black cacao powder",
+  "3/4 teaspoon baking soda",
+  "1/4 teaspoon baking powder",
+  "1 teaspoon salt",
+  "1/4 cup honey-roasted peanut butter",
+  "~1/2 cup marshmallow fluff",
+  "1/2 cup peanut butter chips"
+];
+
+  const STEPS_SIMPLE = [
+  "Brown the butter; let it cool.",
+  "Beat butter with both sugars 2–3 minutes until light and creamy. Add the egg, yolk, and vanilla; beat 2–3 more minutes.",
+  "Whisk together both flours, cacao, baking soda, baking powder, and salt. Fold into wet just until combined.",
+  "Roughly chop the peanut butter chips; fold them in.",
+  "Add peanut butter to the dough and gently swirl with a knife — don't fully mix.",
+  "Add marshmallow fluff and fold gently so streaks remain.",
+  "Scoop into 4-tablespoon balls. Chill overnight.",
+  "Pull from fridge ~15–20 min before baking. Preheat to 350°F. Bake 10 minutes, smack the pan, then bake 1 more minute. Drizzle with peanut butter and flaky salt; cool 20 minutes."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#dark-chocolate-pb-fluff-cookies">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#dark-chocolate-pb-fluff-cookies">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

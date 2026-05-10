@@ -1,0 +1,113 @@
+<!--
+  claire-saffitz-pie-crust.html — content file for "Claire Saffitz Pie Crust". Categorized as sweet.
+  Loaded by /recipe-shell.html via #claire-saffitz-pie-crust. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Claire Saffitz Pie Crust</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "claire-saffitz-pie-crust",
+  "title": "Claire Saffitz Pie Crust",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Buttery, flaky, the foundation of every pie below",
+  "kicker": "Watch the video twenty times",
+  "tagline": "The crust that made you watch one YouTube video twenty times — and it was worth it.",
+  "totalTime": "~2 hours including chill",
+  "yield": "4 pie crusts",
+  "difficulty": "Technical",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "crusts",
+      "default": 4,
+      "min": 1,
+      "max": 8
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "30 min",
+          "sec": 1800
+        },
+        {
+          "label": "1 hr",
+          "sec": 3600
+        },
+        {
+          "label": "2 hr",
+          "sec": 7200
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "3 days",
+      "freezer": "3 months",
+      "fridgeTip": "Wrap discs tight in plastic.",
+      "freezerTip": "Freeze rolled or as a disc — thaw overnight in fridge."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Pie"><ellipse cx="120" cy="120" rx="92" ry="8" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="86" rx="92" ry="22" fill="#E9C387" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="78" rx="76" ry="14" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2"/><path d="M48 80 Q56 70, 64 80 Q72 90, 80 80" stroke="#7E4A2E" stroke-width="1.5" fill="none" opacity="0.5"/><path d="M160 80 Q168 70, 176 80 Q184 90, 192 80" stroke="#7E4A2E" stroke-width="1.5" fill="none" opacity="0.5"/><g stroke="#7E4A2E" stroke-width="1.4" fill="none"><path d="M52 76 L72 70 M82 70 L102 64 M112 64 L132 60 M142 60 L162 64 M172 64 L192 72"/></g><ellipse cx="120" cy="78" rx="68" ry="3" fill="#FBF5E8" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "3 3/4 cups flour, plus more for rolling",
+  "2 tablespoons granulated sugar",
+  "1 teaspoon table salt",
+  "20 tablespoons unsalted butter, thinly sliced crosswise; chilled",
+  "1 cup ice water",
+  "Pie weights"
+];
+
+  const STEPS_SIMPLE = [
+  "Look up the Claire Saffitz pie crust video on YouTube.",
+  "Watch it carefully — twenty times, no shame.",
+  "Hopefully you do it right. (The key beats: cold butter, big flat sheets of it, just-enough water, fold-and-laminate, rest cold before rolling.)"
+];
+
+  const NOTES = "No written recipe — Claire teaches it on video. Watching her do it once isn't enough. The crusts came out better than expected after twenty viewings.";
+window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    NOTES: NOTES,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#claire-saffitz-pie-crust">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#claire-saffitz-pie-crust">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

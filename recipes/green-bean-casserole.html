@@ -1,0 +1,108 @@
+<!--
+  green-bean-casserole.html — content file for "Green Bean Casserole". Categorized as savory.
+  Loaded by /recipe-shell.html via #green-bean-casserole. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Green Bean Casserole</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "green-bean-casserole",
+  "title": "Green Bean Casserole",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "From-scratch cream sauce, no can in sight",
+  "kicker": "Thanksgiving redemption",
+  "tagline": "A from-scratch cream sauce that finally gives the holiday classic some dignity.",
+  "totalTime": "~45 minutes",
+  "yield": "Serves 6–8",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "bake-color",
+    "simmer-tracker",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 8,
+      "min": 2,
+      "max": 16
+    },
+    "simmer-tracker": {
+      "hours": 0.5,
+      "stirEvery": 5,
+      "tips": [
+        "Beans soften slowly — keep the lid on.",
+        "Almost there — pull when fully tender."
+      ]
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "1 month",
+      "fridgeTip": "Reheat covered at 350°F to re-crisp the onions.",
+      "freezerTip": "Freeze without crispy onions; add fresh on reheat."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Casserole"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><rect x="20" y="40" width="200" height="76" rx="10" fill="#C5DAE2" stroke="#4F7280" stroke-width="3"/><rect x="30" y="50" width="180" height="56" rx="4" fill="#94B388" stroke="#4F7280" stroke-width="1.5"/><g fill="#F4DC9A" stroke="#8E6A22" stroke-width="0.8"><path d="M40 64 L46 60 L52 64 L50 70 L42 70 Z" stroke-linejoin="round"/><path d="M72 64 L78 60 L84 64 L82 70 L74 70 Z" stroke-linejoin="round"/><path d="M104 64 L110 60 L116 64 L114 70 L106 70 Z" stroke-linejoin="round"/><path d="M136 64 L142 60 L148 64 L146 70 L138 70 Z" stroke-linejoin="round"/><path d="M168 64 L174 60 L180 64 L178 70 L170 70 Z" stroke-linejoin="round"/><path d="M200 64 L206 60 L212 64 L210 70 L202 70 Z" stroke-linejoin="round"/></g><path d="M16 72 Q12 78, 16 84" stroke="#4F7280" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M224 72 Q228 78, 224 84" stroke="#4F7280" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "3 cups chicken broth",
+  "2 lbs frozen cut green beans, thawed",
+  "2 teaspoons celery salt",
+  "Salt and freshly ground black pepper",
+  "3 tablespoons unsalted butter",
+  "3 tablespoons all-purpose flour",
+  "3 cups heavy cream",
+  "1/2 teaspoon ground nutmeg",
+  "1 (6 oz) can crispy onions"
+];
+
+  const STEPS_SIMPLE = [
+  "Heat oven to 350°F.",
+  "In a saucepan, combine broth, half the beans, and 1 teaspoon celery salt. Season, cover, simmer 20 minutes until very tender.",
+  "Meanwhile melt butter in an oven-safe skillet over medium-high. Whisk in flour for 1–2 minutes until golden.",
+  "Slowly whisk in cream, then 1 cup of the green-bean broth. Simmer 5–7 minutes until coats a spoon.",
+  "Stir in nutmeg, remaining celery salt, salt, and pepper — should taste over-seasoned.",
+  "Drain cooked beans, add to sauce along with the rest of the thawed beans, season again. Transfer to a 2-qt dish or keep in the skillet. Top with crispy onions.",
+  "Bake about 10 minutes until golden on top."
+];
+
+  const NOTES = "Made it twice — the spec's sauce wasn't enough so the second batch quietly doubled the cream and butter. Definitely a keeper.";
+window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    NOTES: NOTES,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#green-bean-casserole">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#green-bean-casserole">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

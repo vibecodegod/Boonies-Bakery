@@ -1,0 +1,120 @@
+<!--
+  flower-pressed-shortbread.html — content file for "Flower-Pressed Shortbread". Categorized as sweet.
+  Loaded by /recipe-shell.html via #flower-pressed-shortbread. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flower-Pressed Shortbread</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "flower-pressed-shortbread",
+  "title": "Flower-Pressed Shortbread",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Edible petals laminated into golden shortbread",
+  "kicker": "Pure window-display drama",
+  "tagline": "Buttery rounds with petals laminated right into the dough — display-case beautiful.",
+  "totalTime": "~30 min active + 12–24 hr freeze",
+  "yield": "~24 cookies",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 24,
+      "min": 6,
+      "max": 48,
+      "step": 2
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "12 hr",
+          "sec": 43200
+        },
+        {
+          "label": "18 hr",
+          "sec": 64800
+        },
+        {
+          "label": "24 hr",
+          "sec": 86400
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "2 weeks",
+      "freezer": "2 months",
+      "fridgeTip": "Petals stay vibrant in a sealed tin.",
+      "freezerTip": "Freeze rolled-out unbaked, between parchment."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cookie"><ellipse cx="120" cy="124" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><circle cx="120" cy="74" r="48" fill="#F4DC9A" stroke="#7E4A2E" stroke-width="3"/><circle cx="120" cy="74" r="44" fill="none" stroke="#7E4A2E" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/><circle cx="92" cy="62" r="6" fill="undefined"/><circle cx="120" cy="68" r="7" fill="undefined"/><circle cx="148" cy="60" r="6" fill="undefined"/><circle cx="106" cy="84" r="5" fill="undefined"/><circle cx="138" cy="86" r="6" fill="undefined"/><circle cx="160" cy="76" r="5" fill="undefined"/><circle cx="80" cy="80" r="5" fill="undefined"/><g><circle cx="100" cy="72" r="3" fill="#E5BFBF"/><circle cx="100" cy="72" r="1" fill="#F4DC9A"/><circle cx="118" cy="62" r="2.5" fill="#CFC1E0"/><circle cx="118" cy="62" r="0.8" fill="#F4DC9A"/><circle cx="138" cy="78" r="3" fill="#9C5E5E"/><circle cx="138" cy="78" r="1" fill="#F4DC9A"/><circle cx="148" cy="64" r="2.5" fill="#94B388"/><path d="M88 90 Q92 86, 96 90" stroke="#94B388" stroke-width="1.5" fill="none"/></g><path d="M44 36 Q48 28, 54 32" stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M192 30 Q196 22, 202 26" stroke="#E5BFBF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 1/2 cups unsalted butter, room temperature",
+  "1 1/3 cups granulated sugar",
+  "2 teaspoons kosher salt",
+  "3 large egg yolks",
+  "2 tablespoons pure vanilla extract",
+  "4 cups all-purpose flour",
+  "2 cups mixed edible flower petals and tender herbs",
+  "Cane sugar, for sprinkling"
+];
+
+  const STEPS_SIMPLE = [
+  "Line two flexible cutting mats with parchment.",
+  "Cream butter, sugar, and salt 1–2 minutes until completely combined.",
+  "Add yolks, mix to combine.",
+  "Add vanilla, mix briefly.",
+  "Add flour; mix on low ~5 minutes until the dough forms a ball.",
+  "On parchment, roll the dough to 1/4 inch between two sheets.",
+  "Stamp out 3-inch rounds. Decorate with petals and herbs.",
+  "Replace the top parchment and gently roll over each cookie to fix the flowers in place.",
+  "Transfer to a parchment-lined cutting mat with an offset spatula. Reroll scraps.",
+  "Stack the mats in the freezer for 12–24 hours.",
+  "When ready to bake, preheat to 350°F. Line a sheet pan; arrange cookies with 1/4-inch spacing.",
+  "Bake 9 minutes, rotate, bake 8 more until edges are golden.",
+  "Transfer to a rack and sprinkle with cane sugar."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#flower-pressed-shortbread">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#flower-pressed-shortbread">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

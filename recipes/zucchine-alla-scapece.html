@@ -1,0 +1,102 @@
+<!--
+  zucchine-alla-scapece.html — content file for "Zucchine alla Scapece". Categorized as savory.
+  Loaded by /recipe-shell.html via #zucchine-alla-scapece. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zucchine alla Scapece</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "zucchine-alla-scapece",
+  "title": "Zucchine alla Scapece",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Fried zucchini in mint and vinegar",
+  "kicker": "Naples in a bowl",
+  "tagline": "Fried zucchini coins glossed with mint and a hit of vinegar — Naples on a plate.",
+  "totalTime": "~1 hour + 30–60 min rest",
+  "yield": "Serves 4",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "marinade": {
+      "protein": "rest",
+      "start": 0.75
+    },
+    "storage": {
+      "fridge": "4 days",
+      "freezer": "Not recommended",
+      "fridgeTip": "Improves overnight.",
+      "freezerTip": "Texture suffers — eat fresh."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Plate"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="80" rx="98" ry="32" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="80" rx="78" ry="22" fill="#F5EBDC" stroke="#7E4A2E" stroke-width="2"/><g fill="#94B388" stroke="#4F6F4A" stroke-width="1.2"><circle cx="70" cy="74" r="9"/><circle cx="70" cy="74" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/><circle cx="90" cy="80" r="9"/><circle cx="90" cy="80" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/><circle cx="110" cy="74" r="9"/><circle cx="110" cy="74" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/><circle cx="130" cy="80" r="9"/><circle cx="130" cy="80" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/><circle cx="150" cy="74" r="9"/><circle cx="150" cy="74" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/><circle cx="170" cy="80" r="9"/><circle cx="170" cy="80" r="5" fill="#F5EBDC" stroke="#4F6F4A" stroke-width="0.8"/></g></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "2 zucchini, sliced thin",
+  "2 tablespoons extra-virgin olive oil",
+  "1 garlic clove, peeled and crushed",
+  "1/2 cup fresh mint, chopped",
+  "2 tablespoons white wine vinegar (or 1/4 lemon)",
+  "Salt and pepper, to taste",
+  "Frying oil of choice",
+  "Red pepper flakes (optional)"
+];
+
+  const STEPS_SIMPLE = [
+  "Crush the garlic; set aside.",
+  "Pick mint leaves; reserve a sprig for garnish.",
+  "Rinse and pat the zucchini dry; slice to your preferred thickness.",
+  "Heat the frying oil in a large pan with the crushed garlic and red pepper flakes (start them in cold oil so they're fragrant by the time it heats).",
+  "Fry zucchini in batches in a single layer, 4–5 minutes per side until golden.",
+  "Drain on paper towels.",
+  "Toss the fried zucchini with mint, salt, pepper, and vinegar/lemon.",
+  "Let sit at room temperature 30–60 minutes before serving so the flavors meld."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#zucchine-alla-scapece">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#zucchine-alla-scapece">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

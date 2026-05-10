@@ -1,0 +1,124 @@
+<!--
+  frito-cowboy-cabbage.html — content file for "Frito Cowboy Cabbage". Categorized as savory.
+  Loaded by /recipe-shell.html via #frito-cowboy-cabbage. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frito Cowboy Cabbage</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "frito-cowboy-cabbage",
+  "title": "Frito Cowboy Cabbage",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Chili-cheese Fritos meet cabbage, beans, and chipotle ranch",
+  "kicker": "A pile of yes",
+  "tagline": "Chili-cheese Fritos meet chipotle-ranch slaw — the salad with the most opinions.",
+  "totalTime": "~1 hour",
+  "yield": "Serves 4",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "doneness",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "bowls",
+      "default": 4,
+      "min": 2,
+      "max": 10
+    },
+    "marinade": {
+      "protein": "chicken",
+      "start": 6
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "spice-level": {
+      "default": 2
+    },
+    "storage": {
+      "fridge": "3 days (undressed)",
+      "freezer": "Not recommended",
+      "fridgeTip": "Keep dressing + Fritos separate until serving.",
+      "freezerTip": "Salad components don't freeze."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#94B388" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><g fill="#E8C56A" stroke="#8E6A22" stroke-width="0.8"><polygon points="70,66 76,66 73,74"/><polygon points="95,70 101,70 98,78"/><polygon points="120,66 126,66 123,74"/><polygon points="145,70 151,70 148,78"/><polygon points="170,66 176,66 173,74"/></g><circle cx="86" cy="62" r="3" fill="#9C5E5E"/><circle cx="156" cy="62" r="3" fill="#9C5E5E"/><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "Salad:",
+  "1 bag chili-cheese Fritos",
+  "1 bag mixed coleslaw",
+  "1 can black beans, drained & rinsed",
+  "2 cups roasted corn",
+  "1/2 red onion, finely diced",
+  "1 avocado, diced",
+  "1–2 jalapeños, diced",
+  "3 green onions, sliced",
+  "Cilantro, generously",
+  "Dressing:",
+  "1/2 cup sour cream",
+  "1/2 cup mayo (or 1 cup thick Greek yogurt)",
+  "1/4 cup lime juice",
+  "1/4 can chipotle peppers in adobo",
+  "1 generous handful cilantro",
+  "1 jalapeño, seeds removed (optional)",
+  "3–4 tablespoons taco seasoning",
+  "Chicken:",
+  "1 pack chicken thighs",
+  "2 tablespoons adobo sauce",
+  "1 tablespoon honey",
+  "2 tablespoons taco seasoning",
+  "1/4 cup lime juice",
+  "2 tablespoons adobo seasoning",
+  "1 tablespoon olive oil"
+];
+
+  const STEPS_SIMPLE = [
+  "Salad: toss everything except avocado and Fritos in a large bowl.",
+  "Dressing: blend everything until smooth; taste and adjust.",
+  "Chicken: toss chicken in a ziplock with all chicken ingredients; marinate as long as possible.",
+  "Roast in a cast iron with olive oil at 425°F for 20–25 minutes; broil 5 minutes for char. Cool and dice.",
+  "Assembly: portion salad, dress, top with avocado, chicken, and Fritos. Devour."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#frito-cowboy-cabbage">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#frito-cowboy-cabbage">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

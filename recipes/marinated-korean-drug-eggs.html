@@ -1,0 +1,119 @@
+<!--
+  marinated-korean-drug-eggs.html — content file for "Marinated Korean Drug Eggs (Mayak Gyeran)". Categorized as savory.
+  Loaded by /recipe-shell.html via #marinated-korean-drug-eggs. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marinated Korean Drug Eggs (Mayak Gyeran)</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "marinated-korean-drug-eggs",
+  "title": "Marinated Korean Drug Eggs (Mayak Gyeran)",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Soy-marinated soft-boiled eggs (worth the nickname)",
+  "kicker": "Refrigerator hero",
+  "tagline": "Soft-boiled eggs in a soy-dashi bath for 24 hours — addictive, hence the name.",
+  "totalTime": "~20 minutes + 24 hour marinate",
+  "yield": "6 eggs",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "chill",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "eggs",
+      "default": 6,
+      "min": 4,
+      "max": 18,
+      "step": 2
+    },
+    "marinade": {
+      "protein": "eggs",
+      "start": 24
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "24 hr",
+          "sec": 86400
+        },
+        {
+          "label": "48 hr",
+          "sec": 172800
+        },
+        {
+          "label": "72 hr",
+          "sec": 259200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "5 days (in marinade)",
+      "freezer": "Not recommended",
+      "fridgeTip": "Flavor keeps deepening.",
+      "freezerTip": "Egg texture suffers when frozen."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Eggs"><ellipse cx="120" cy="126" rx="90" ry="5" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="86" rx="90" ry="32" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="84" rx="76" ry="22" fill="#3A1F0F" opacity="0.65"/><g><ellipse cx="60" cy="74" rx="14" ry="16" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2"/><circle cx="60" cy="74" r="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.2"/></g><g><ellipse cx="96" cy="80" rx="14" ry="16" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2"/><circle cx="96" cy="80" r="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.2"/></g><g><ellipse cx="132" cy="74" rx="14" ry="16" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2"/><circle cx="132" cy="74" r="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.2"/></g><g><ellipse cx="168" cy="80" rx="14" ry="16" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2"/><circle cx="168" cy="80" r="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.2"/></g></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "6 eggs",
+  "1/2 cup soy sauce",
+  "3/4 cup dashi stock",
+  "1 tablespoon minced garlic",
+  "1.5 tablespoons brown sugar",
+  "1 teaspoon honey",
+  "1 thai chili (optional)",
+  "Gochugaru",
+  "Green onions",
+  "Sesame seeds",
+  "Sesame oil"
+];
+
+  const STEPS_SIMPLE = [
+  "Boil eggs 6 minutes; transfer to an ice bath to cool.",
+  "Peel and set aside.",
+  "Combine all marinade ingredients in an airtight container; whisk to combine.",
+  "Add the soft-boiled eggs and ensure they're fully covered.",
+  "Refrigerate at least 24 hours before eating."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#marinated-korean-drug-eggs">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#marinated-korean-drug-eggs">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

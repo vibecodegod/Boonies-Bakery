@@ -1,0 +1,502 @@
+<!--
+  alex-challah.html — recipe content file for "Alex's Award Winning Challah".
+  Loaded by /recipe-shell.html via #alex-challah. Holds only data,
+  recipe-specific SVGs, and recipe-specific copy.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alex's Award Winning Challah</title>
+
+<!--
+  Categorized as "savory": challah is bread served alongside a Shabbat
+  dinner, the default topping is sesame seeds (not pearl sugar), and
+  enrichment with honey/brown sugar doesn't make a bread a dessert.
+-->
+<script type="application/json" id="recipe-meta">
+{
+  "id": "alex-challah",
+  "title": "Alex's Award Winning Challah",
+  "category": "savory",
+  "subtitle": "Soft, golden, just-a-little-sweet — for table, for toast, for tearing",
+  "kicker": "Just simply, the best",
+  "totalTime": "~5 hours total",
+  "yield": "2 large loaves",
+  "difficulty": "Gentle & doable",
+  "awards": [
+    { "medal": "gold", "title": "Prix d'Or de la Tresse", "detail": "Gold Medal, 2022, 2023, 2025" },
+    { "medal": "silver", "title": "Prix d'Or de la Tresse", "detail": "Silver Medal, 2024" },
+    { "medal": "blue", "title": "Erev Shabbat Award", "detail": "Tel Aviv, 2021, 2022, 2023" },
+    { "medal": "rose", "title": "Best Challah of New York City", "detail": "1st Place, 2023, 2025, 2027" }
+  ],
+  "modules": ["scaler", "rise", "braid", "toppings"]
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+// =================================================================
+// SVG_LOCAL — recipe-specific illustrations only.
+// Generic icons (ingredients, tools, toppings, swaps, tips) live on
+// window.SVG, which the shell provides before this script runs.
+// =================================================================
+const SVG_LOCAL = {};
+
+// Hero illustration: two braided challahs (used twice in the hero)
+SVG_LOCAL.heroIllo = (size = 220) => `
+<svg viewBox="0 0 240 140" width="${size}" height="${size * 140 / 240}" role="img" aria-label="A smiling braided challah loaf">
+  <ellipse cx="120" cy="125" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/>
+  <ellipse cx="120" cy="78" rx="105" ry="38" fill="#E9C387" stroke="#7E4A2E" stroke-width="3"/>
+  <g stroke="#7E4A2E" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M30 78 Q42 56, 56 78 Q70 100, 84 78 Q98 56, 112 78 Q126 100, 140 78 Q154 56, 168 78 Q182 100, 196 78 Q205 64, 210 78"/>
+    <path d="M30 78 Q42 100, 56 78 Q70 56, 84 78 Q98 100, 112 78 Q126 56, 140 78 Q154 100, 168 78 Q182 56, 196 78 Q205 92, 210 78" opacity="0.55"/>
+  </g>
+  <g fill="#FBF5E8">
+    <ellipse cx="48" cy="68" rx="1.6" ry="2.4"/>
+    <ellipse cx="78" cy="62" rx="1.6" ry="2.4"/>
+    <ellipse cx="100" cy="74" rx="1.6" ry="2.4"/>
+    <ellipse cx="138" cy="64" rx="1.6" ry="2.4"/>
+    <ellipse cx="170" cy="70" rx="1.6" ry="2.4"/>
+    <ellipse cx="190" cy="66" rx="1.6" ry="2.4"/>
+    <ellipse cx="60" cy="86" rx="1.6" ry="2.4"/>
+    <ellipse cx="120" cy="88" rx="1.6" ry="2.4"/>
+    <ellipse cx="156" cy="82" rx="1.6" ry="2.4"/>
+  </g>
+  <circle cx="100" cy="74" r="2" fill="#4A3A2A"/>
+  <circle cx="138" cy="74" r="2" fill="#4A3A2A"/>
+  <circle cx="100.5" cy="73.5" r="0.6" fill="#FBF5E8"/>
+  <circle cx="138.5" cy="73.5" r="0.6" fill="#FBF5E8"/>
+  <circle cx="93" cy="80" r="3.5" fill="#E5BFBF" opacity="0.55"/>
+  <circle cx="145" cy="80" r="3.5" fill="#E5BFBF" opacity="0.55"/>
+  <path d="M112 86 Q120 92, 128 86" stroke="#4A3A2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+SVG_LOCAL.challah = SVG_LOCAL.heroIllo;
+
+// Braid pattern illustrations
+SVG_LOCAL.braid3 = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="80" ry="4" fill="rgba(74,58,42,0.1)"/><g stroke="#7E4A2E" stroke-width="6" fill="none" stroke-linecap="round"><path d="M40 60 Q70 30, 100 60 Q130 90, 160 60 Q190 30, 200 60" stroke="#E9C387"/><path d="M40 60 Q70 90, 100 60 Q130 30, 160 60 Q190 90, 200 60" stroke="#DAA993"/><path d="M40 75 Q70 75, 100 75 Q130 75, 160 75 Q190 75, 200 75" stroke="#C28867" opacity="0.85"/></g><circle cx="50" cy="32" r="3" fill="#F4DC9A"/><circle cx="190" cy="32" r="3" fill="#E5BFBF"/><text x="120" y="14" font-family="Caveat,cursive" font-size="14" text-anchor="middle" fill="#4A3A2A">1   2   3</text></svg>`;
+
+SVG_LOCAL.braid4 = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="80" ry="4" fill="rgba(74,58,42,0.1)"/><g stroke-width="5" fill="none" stroke-linecap="round"><path d="M40 50 Q60 35, 90 55 Q120 75, 150 55 Q180 35, 200 50" stroke="#E9C387"/><path d="M40 60 Q60 75, 90 60 Q120 45, 150 60 Q180 75, 200 60" stroke="#DAA993"/><path d="M40 70 Q60 55, 90 70 Q120 85, 150 70 Q180 55, 200 70" stroke="#C28867"/><path d="M40 80 Q60 95, 90 80 Q120 65, 150 80 Q180 95, 200 80" stroke="#7E4A2E"/></g><text x="120" y="14" font-family="Caveat,cursive" font-size="14" text-anchor="middle" fill="#4A3A2A">1  2  3  4</text></svg>`;
+
+SVG_LOCAL.braid6 = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="110" rx="80" ry="4" fill="rgba(74,58,42,0.1)"/><g stroke-width="4" fill="none" stroke-linecap="round"><path d="M40 44 Q60 36, 90 50 Q120 64, 150 50 Q180 36, 200 44" stroke="#E9C387"/><path d="M40 52 Q60 64, 90 56 Q120 48, 150 56 Q180 64, 200 52" stroke="#DAA993"/><path d="M40 60 Q60 50, 90 64 Q120 78, 150 64 Q180 50, 200 60" stroke="#C28867"/><path d="M40 68 Q60 78, 90 70 Q120 62, 150 70 Q180 78, 200 68" stroke="#9C5E5E"/><path d="M40 76 Q60 68, 90 80 Q120 92, 150 80 Q180 68, 200 76" stroke="#7E4A2E"/><path d="M40 84 Q60 92, 90 86 Q120 80, 150 86 Q180 92, 200 84" stroke="#5E4E80"/></g><text x="120" y="14" font-family="Caveat,cursive" font-size="13" text-anchor="middle" fill="#4A3A2A">1 2 3 4 5 6</text></svg>`;
+
+SVG_LOCAL.braidCircle = `<svg viewBox="0 0 240 120">
+  <ellipse cx="120" cy="108" rx="55" ry="3" fill="rgba(74,58,42,0.1)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M120 24 Q154 24, 168 44 Q186 64, 168 84 Q150 100, 120 100 Q90 100, 72 84 Q54 64, 72 44 Q86 24, 120 24 Z" stroke="#E9C387" stroke-width="14"/>
+    <path d="M120 24 Q154 24, 168 44 Q186 64, 168 84 Q150 100, 120 100 Q90 100, 72 84 Q54 64, 72 44 Q86 24, 120 24 Z" stroke="#7E4A2E" stroke-width="14" stroke-dasharray="6 12" opacity="0.65"/>
+    <path d="M120 24 Q154 24, 168 44 Q186 64, 168 84 Q150 100, 120 100 Q90 100, 72 84 Q54 64, 72 44 Q86 24, 120 24 Z" stroke="#7E4A2E" stroke-width="14" stroke-dasharray="6 12" stroke-dashoffset="9" opacity="0.4"/>
+  </g>
+  <g fill="#FBF5E8">
+    <ellipse cx="120" cy="32" rx="1.6" ry="2.2"/>
+    <ellipse cx="156" cy="42" rx="1.6" ry="2.2"/>
+    <ellipse cx="172" cy="62" rx="1.6" ry="2.2"/>
+    <ellipse cx="156" cy="82" rx="1.6" ry="2.2"/>
+    <ellipse cx="120" cy="92" rx="1.6" ry="2.2"/>
+    <ellipse cx="84" cy="82" rx="1.6" ry="2.2"/>
+    <ellipse cx="68" cy="62" rx="1.6" ry="2.2"/>
+    <ellipse cx="84" cy="42" rx="1.6" ry="2.2"/>
+  </g>
+  <text x="120" y="14" font-family="Caveat,cursive" font-size="14" text-anchor="middle" fill="#4A3A2A">round, like a year</text>
+</svg>`;
+
+// Step illustrations
+SVG_LOCAL.steps = {};
+SVG_LOCAL.steps.bloom = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="100" rx="90" ry="6" fill="rgba(74,58,42,0.12)"/><path d="M70 40 L70 96 Q70 100, 74 100 L166 100 Q170 100, 170 96 L170 40 Z" fill="#C5DAE2" stroke="#4A3A2A" stroke-width="2.5"/><ellipse cx="120" cy="40" rx="50" ry="6" fill="#94B5C0" stroke="#4A3A2A" stroke-width="2.5"/><g fill="#FBF5E8" stroke="#4A3A2A" stroke-width="1.4"><circle cx="100" cy="60" r="5"/><circle cx="130" cy="68" r="6"/><circle cx="115" cy="80" r="4"/><circle cx="145" cy="78" r="5"/><circle cx="90" cy="74" r="4"/></g><circle cx="118" cy="78" r="2" fill="#4A3A2A"/><circle cx="128" cy="78" r="2" fill="#4A3A2A"/><path d="M118 86 Q123 90, 128 86" stroke="#4A3A2A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M82 32 Q86 26, 90 32" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M150 30 Q154 24, 158 30" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+
+SVG_LOCAL.steps.mix = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="105" rx="90" ry="6" fill="rgba(74,58,42,0.12)"/><path d="M50 50 Q50 100, 120 100 Q190 100, 190 50 Z" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="120" cy="50" rx="70" ry="10" fill="#F5EBDC" stroke="#4A3A2A" stroke-width="2.5"/><path d="M100 35 L100 5 Q100 0, 105 0 L115 0 Q120 0, 120 5 L120 35" fill="#DAA993" stroke="#4A3A2A" stroke-width="2.5"/><path d="M88 60 Q90 70, 100 70" stroke="#C28867" stroke-width="2.5" fill="none"/><path d="M150 60 Q148 70, 158 70" stroke="#C28867" stroke-width="2.5" fill="none"/><circle cx="80" cy="62" r="2" fill="#7E4A2E"/><circle cx="160" cy="62" r="2" fill="#7E4A2E"/><circle cx="120" cy="64" r="2.5" fill="#7E4A2E"/><path d="M70 25 Q72 18, 76 22" stroke="#7E4A2E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/><path d="M170 28 Q172 21, 176 25" stroke="#7E4A2E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/></svg>`;
+
+SVG_LOCAL.steps.rise1 = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="90" ry="5" fill="rgba(74,58,42,0.12)"/><rect x="40" y="60" width="160" height="40" rx="6" fill="#CFC1E0" stroke="#4A3A2A" stroke-width="2.5"/><path d="M40 60 Q50 50, 70 56 L170 56 Q190 50, 200 60" fill="#A89BC4" stroke="#4A3A2A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="120" cy="78" r="32" fill="#E9C387" stroke="#7E4A2E" stroke-width="2.5"/><circle cx="113" cy="78" r="2" fill="#4A3A2A"/><circle cx="127" cy="78" r="2" fill="#4A3A2A"/><path d="M113 86 Q120 92, 127 86" stroke="#4A3A2A" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="105" cy="84" r="3" fill="#E5BFBF" opacity="0.6"/><circle cx="135" cy="84" r="3" fill="#E5BFBF" opacity="0.6"/><text x="170" y="36" font-family="Caveat,cursive" font-size="20" fill="#5E4E80">zzz</text><text x="180" y="50" font-family="Caveat,cursive" font-size="14" fill="#5E4E80">zz</text></svg>`;
+
+SVG_LOCAL.steps.braid = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="106" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><g stroke="#7E4A2E" stroke-width="3" fill="none" stroke-linecap="round"><path d="M50 60 Q70 40, 90 60 Q110 80, 130 60 Q150 40, 170 60 Q190 80, 200 60"/><path d="M50 60 Q70 80, 90 60 Q110 40, 130 60 Q150 80, 170 60 Q190 40, 200 60" opacity="0.55"/></g><g fill="#E9C387" stroke="#7E4A2E" stroke-width="2"><ellipse cx="50" cy="60" rx="6" ry="9"/><ellipse cx="200" cy="60" rx="6" ry="9"/></g><path d="M30 80 Q35 70, 40 80 Q45 90, 50 80" fill="#D8C5AF" stroke="#4A3A2A" stroke-width="2"/><circle cx="32" cy="78" r="3" fill="#D8C5AF" stroke="#4A3A2A" stroke-width="2"/><path d="M210 80 Q215 70, 220 80 Q225 90, 230 80" fill="#D8C5AF" stroke="#4A3A2A" stroke-width="2"/><circle cx="228" cy="78" r="3" fill="#D8C5AF" stroke="#4A3A2A" stroke-width="2"/><circle cx="80" cy="20" r="2" fill="#F4DC9A"/><circle cx="160" cy="22" r="2" fill="#E5BFBF"/></svg>`;
+
+SVG_LOCAL.steps.preheat = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="90" ry="5" fill="rgba(74,58,42,0.12)"/><rect x="40" y="20" width="160" height="80" rx="8" fill="#DAA993" stroke="#4A3A2A" stroke-width="2.5"/><rect x="50" y="30" width="140" height="48" rx="4" fill="#4A3A2A"/><rect x="56" y="36" width="128" height="36" rx="2" fill="#7E4A2E" opacity="0.6"/><circle cx="100" cy="54" r="6" fill="#F4DC9A"/><circle cx="140" cy="54" r="6" fill="#F4DC9A"/><circle cx="98" cy="52" r="1.4" fill="#4A3A2A"/><circle cx="142" cy="52" r="1.4" fill="#4A3A2A"/><path d="M95 58 Q100 60, 105 58" stroke="#4A3A2A" stroke-width="1.4" fill="none"/><path d="M135 58 Q140 60, 145 58" stroke="#4A3A2A" stroke-width="1.4" fill="none"/><circle cx="60" cy="90" r="4" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="1.5"/><circle cx="180" cy="90" r="4" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="1.5"/><text x="120" y="94" font-family="Caveat,cursive" font-size="16" fill="#FBF5E8" text-anchor="middle">425°F</text><path d="M70 14 Q70 8, 76 8 Q76 14, 70 14 Z" fill="#C5DAE2" opacity="0.7"/><path d="M120 10 Q120 4, 126 4 Q126 10, 120 10 Z" fill="#C5DAE2" opacity="0.7"/><path d="M170 14 Q170 8, 176 8 Q176 14, 170 14 Z" fill="#C5DAE2" opacity="0.7"/></svg>`;
+
+SVG_LOCAL.steps.bake = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="90" ry="5" fill="rgba(74,58,42,0.12)"/><rect x="40" y="30" width="160" height="70" rx="8" fill="#DAA993" stroke="#4A3A2A" stroke-width="2.5"/><rect x="48" y="38" width="144" height="56" rx="4" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="2"/><ellipse cx="120" cy="68" rx="50" ry="12" fill="#C28867" stroke="#7E4A2E" stroke-width="2"/><g stroke="#7E4A2E" stroke-width="1.6" fill="none"><path d="M76 68 Q82 62, 88 68 Q94 74, 100 68 Q106 62, 112 68 Q118 74, 124 68 Q130 62, 136 68 Q142 74, 148 68 Q154 62, 160 68"/></g><path d="M48 86 L192 86" stroke="#4A3A2A" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="80" y="86" width="80" height="6" rx="2" fill="#C5DAE2" stroke="#4A3A2A" stroke-width="1.5"/><path d="M70 24 Q72 18, 70 12 Q68 18, 70 24" stroke="#94B5C0" stroke-width="2" fill="none"/><path d="M120 22 Q122 14, 120 8 Q118 14, 120 22" stroke="#94B5C0" stroke-width="2" fill="none"/><path d="M170 24 Q172 18, 170 12 Q168 18, 170 24" stroke="#94B5C0" stroke-width="2" fill="none"/></svg>`;
+
+SVG_LOCAL.steps.cover = `<svg viewBox="0 0 240 120"><ellipse cx="120" cy="108" rx="90" ry="5" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="78" rx="80" ry="22" fill="#C28867" stroke="#7E4A2E" stroke-width="2.5"/><path d="M44 56 Q120 30, 196 56 Q200 66, 196 76 L44 76 Q40 66, 44 56 Z" fill="#E5BFBF" stroke="#9C5E5E" stroke-width="2.5" stroke-linejoin="round"/><g fill="none" stroke="#9C5E5E" stroke-width="1.5"><line x1="60" y1="50" x2="64" y2="58"/><line x1="80" y1="46" x2="84" y2="54"/><line x1="100" y1="44" x2="104" y2="52"/><line x1="120" y1="42" x2="124" y2="50"/><line x1="140" y1="44" x2="144" y2="52"/><line x1="160" y1="46" x2="164" y2="54"/><line x1="180" y1="50" x2="184" y2="58"/></g><path d="M44 76 Q40 80, 36 78" stroke="#9C5E5E" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M196 76 Q200 80, 204 78" stroke="#9C5E5E" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M70 88 Q72 82, 70 76" stroke="#94B5C0" stroke-width="1.6" fill="none"/><path d="M170 88 Q172 82, 170 76" stroke="#94B5C0" stroke-width="1.6" fill="none"/></svg>`;
+
+// =================================================================
+// DATA — ingredients, toppings, braids, steps. Verbatim from original.
+// =================================================================
+
+const INGREDIENTS = [
+  {
+    id: 'yeast', name: 'Instant yeast', stepName: 'instant yeast', icon: SVG.ing.yeast,
+    base: { amount: 5, unit: 'tsp' },
+    gramsPerCup: 150, scales: true,
+    swaps: [
+      { name: 'Active dry yeast', stepName: 'active dry yeast', ratio: '× 1.25 (≈ 6¼ tsp)', note: 'Bloom 10 min in the warm water first — slightly slower rise.', icon: SVG.swap.adyeast },
+      { name: 'Fresh cake yeast', stepName: 'fresh cake yeast', ratio: '× 3 (crumble in)', note: 'Old-school, slightly tangier; melts into the warm water.', icon: SVG.swap.cakeyeast },
+      { name: 'Sourdough starter (active)', stepName: 'active sourdough starter', ratio: '½ cup; reduce flour & water by ¼ cup each', note: 'Tangy & complex. Plan for a 6–12 hr first rise.', icon: SVG.swap.sourdough }
+    ]
+  },
+  {
+    id: 'water', name: 'Warm water (≈100°F)', stepName: 'warm water', icon: SVG.ing.water,
+    base: { amount: 1.75, unit: 'cup' },
+    gramsPerCup: 237, scales: false,
+    swaps: [
+      { name: 'Whole milk (warmed)', stepName: 'warmed whole milk', ratio: '1 : 1', note: 'Softer, richer crumb. Slightly slower rise.', icon: SVG.swap.milk },
+      { name: 'Potato cooking water', stepName: 'warm potato cooking water', ratio: '1 : 1', note: 'Tender old-school crumb with a hint of sweetness.', icon: SVG.swap.potato }
+    ]
+  },
+  {
+    id: 'flour', name: 'All-purpose flour', stepName: 'all-purpose flour', icon: SVG.ing.flour,
+    base: { amount: 6.5, unit: 'cup' },
+    gramsPerCup: 125, scales: true,
+    swaps: [
+      { name: 'Bread flour', stepName: 'bread flour', ratio: '1 : 1', note: 'Chewier crumb, slightly taller rise.', icon: SVG.swap.bread_flour },
+      { name: 'Half & half with whole wheat', stepName: 'half AP / half whole wheat blend', ratio: '1 : 1 split', note: 'Earthier flavor; a touch denser.', icon: SVG.swap.split_flour },
+      { name: '00 (Italian) flour', stepName: '00 Italian flour', ratio: '1 : 1', note: 'Tender, almost cake-like crumb. Use a touch less water.', icon: SVG.swap.zero_zero }
+    ]
+  },
+  {
+    id: 'flour_ww', name: 'Whole wheat flour', stepName: 'whole wheat flour', icon: SVG.ing.flour_ww,
+    base: { amount: 0.5, unit: 'cup' },
+    gramsPerCup: 120, scales: true,
+    swaps: [
+      { name: 'All-purpose flour', stepName: 'all-purpose flour', ratio: '1 : 1', note: 'Lighter, less nutty — that\'s fine!', icon: SVG.ing.flour },
+      { name: 'White whole wheat', stepName: 'white whole wheat flour', ratio: '1 : 1', note: 'Milder flavor, similar texture.', icon: SVG.swap.white_ww },
+      { name: 'Spelt flour', stepName: 'spelt flour', ratio: '1 : 1', note: 'Sweeter and traditional; a little more delicate.', icon: SVG.swap.spelt }
+    ]
+  },
+  {
+    id: 'eggs', name: 'Large eggs (in dough)', stepName: 'eggs', icon: SVG.ing.egg,
+    base: { amount: 2, unit: 'count' },
+    gramsPerCount: 50, scales: true,
+    swaps: [
+      { name: 'Flax eggs', stepName: 'flax eggs', ratio: '1 tbsp ground flax + 3 tbsp water = 1 egg', note: 'Vegan; less rise & lighter color.', icon: SVG.swap.flax },
+      { name: 'Aquafaba', stepName: 'aquafaba', ratio: '3 tbsp per egg', note: 'Vegan; lighter color and a slightly less rich crumb.', icon: SVG.swap.aquafaba },
+      { name: 'Extra yolks for richness', stepName: 'extra egg yolks', ratio: 'Replace 1 egg with 2 yolks', note: 'Richer, denser, more golden.', icon: SVG.swap.yolk }
+    ]
+  },
+  {
+    id: 'sugar', name: 'Light brown sugar', stepName: 'brown sugar', icon: SVG.ing.sugar,
+    base: { amount: 0.5, unit: 'cup' },
+    gramsPerCup: 213, scales: true,
+    swaps: [
+      { name: 'White sugar + molasses', stepName: 'white sugar with molasses', ratio: '1 cup sugar + 1 tsp molasses per cup', note: 'Closest match to brown sugar.', icon: SVG.swap.molasses_sugar },
+      { name: 'Honey', stepName: 'honey (extra)', ratio: '¾ cup honey for 1 cup sugar', note: 'Sweeter, softer crumb; reduce other liquid by 2 tbsp.', icon: SVG.swap.honey_alt },
+      { name: 'Date sugar', stepName: 'date sugar', ratio: '1 : 1', note: 'Deeper caramel notes; doesn\'t fully dissolve.', icon: SVG.swap.date_sugar }
+    ]
+  },
+  {
+    id: 'honey', name: 'Honey', stepName: 'honey', icon: SVG.ing.honey,
+    base: { amount: 1/3, unit: 'cup' },
+    gramsPerCup: 340, scales: true,
+    swaps: [
+      { name: 'Maple syrup', stepName: 'maple syrup', ratio: '1 : 1', note: 'Similar sweetness, slightly less floral.', icon: SVG.swap.maple },
+      { name: 'Sugar + water', stepName: 'sugar-water syrup', ratio: '¾ cup sugar + 3 tbsp water per 1 cup honey', note: 'Less aroma, but works in a pinch.', icon: SVG.swap.sugar_water },
+      { name: 'Agave nectar', stepName: 'agave nectar', ratio: '1 : 1', note: 'Sweeter — reduce other liquid by 2 tbsp.', icon: SVG.swap.agave }
+    ]
+  },
+  {
+    id: 'salt', name: 'Sea salt (fine)', stepName: 'sea salt', icon: SVG.ing.salt,
+    base: { amount: 1, unit: 'tbsp' },
+    gramsPerCup: 288, scales: true,
+    swaps: [
+      { name: 'Kosher (Diamond Crystal)', stepName: 'kosher salt', ratio: '× 1.5', note: 'Less dense — needs more by volume.', icon: SVG.swap.kosher_salt },
+      { name: 'Table salt', stepName: 'table salt', ratio: '× 0.75', note: 'More dense — use less by volume.', icon: SVG.swap.table_salt }
+    ]
+  },
+  {
+    id: 'oil', name: 'Extra-virgin olive oil', stepName: 'olive oil', icon: SVG.ing.oil,
+    base: { amount: 1/3, unit: 'cup' },
+    gramsPerCup: 216, scales: true,
+    swaps: [
+      { name: 'Vegetable / canola oil', stepName: 'vegetable oil', ratio: '1 : 1', note: 'Cleaner, more neutral flavor.', icon: SVG.swap.veg_oil },
+      { name: 'Melted butter', stepName: 'melted butter', ratio: '1 : 1', note: 'Richer & more tender; slightly more browning.', icon: SVG.swap.butter },
+      { name: 'Coconut oil (melted)', stepName: 'melted coconut oil', ratio: '1 : 1', note: 'Subtle sweetness; firms when cool.', icon: SVG.swap.coconut }
+    ]
+  },
+  {
+    id: 'eggwash', name: 'Egg (egg wash)', stepName: 'egg', icon: SVG.ing.egg,
+    base: { amount: 1, unit: 'count' },
+    gramsPerCount: 50, scales: false,
+    swaps: [
+      { name: 'Egg yolk only + 1 tsp water', stepName: 'egg yolk', ratio: '1 yolk per loaf', note: 'Deeper, richer gold finish.', icon: SVG.swap.yolk },
+      { name: 'Egg white only', stepName: 'egg white', ratio: '1 white + 1 tsp water', note: 'Lighter, glossier sheen.', icon: SVG.swap.egg_white },
+      { name: 'Whole milk or cream', stepName: 'splash of milk', ratio: 'Brushed lightly', note: 'Subtle sheen, no eggy flavor.', icon: SVG.swap.milk },
+      { name: 'Maple syrup (vegan)', stepName: 'thin maple syrup', ratio: 'Brushed thin', note: 'Amber gloss; can darken quickly.', icon: SVG.swap.maple }
+    ]
+  }
+];
+
+const TOOLS = [
+  { id: 'bowl', name: 'Large mixing bowl', icon: SVG.tool.bowl },
+  { id: 'whisk', name: 'Whisk', icon: SVG.tool.whisk },
+  { id: 'mcup', name: 'Measuring cups', icon: SVG.tool.measuring_cup },
+  { id: 'mspoon', name: 'Measuring spoons', icon: SVG.tool.measuring_spoons },
+  { id: 'mixer', name: 'Wooden spoon or stand mixer', icon: SVG.tool.mixer },
+  { id: 'towel', name: 'Clean tea towel', icon: SVG.tool.towel },
+  { id: 'parchment', name: 'Parchment paper', icon: SVG.tool.parchment },
+  { id: 'sheetpan', name: 'Two sheet pans', icon: SVG.tool.sheet_pan },
+  { id: 'brush', name: 'Pastry brush', icon: SVG.tool.brush },
+  { id: 'smallpan', name: 'Small oven-safe pan (for steam)', icon: SVG.tool.small_pan },
+  { id: 'oven', name: 'Oven', icon: SVG.tool.oven }
+];
+
+const STEP_USES = {
+  bloom:   { tools: ['bowl', 'whisk', 'mcup'],            ings: ['water', 'yeast'] },
+  mix:     { tools: ['bowl', 'mixer', 'mcup', 'mspoon'],  ings: ['flour', 'flour_ww', 'eggs', 'sugar', 'honey', 'salt', 'oil'] },
+  rise1:   { tools: ['bowl', 'towel'],                    ings: ['oil'] },
+  braid:   { tools: ['sheetpan', 'parchment', 'towel'],   ings: [] },
+  wash:    { tools: ['brush'],                            ings: ['eggwash'] },
+  preheat: { tools: ['oven', 'smallpan'],                 ings: [] },
+  bake:    { tools: ['oven', 'sheetpan', 'smallpan'],     ings: ['water'] },
+  cover:   { tools: ['towel'],                            ings: [] }
+};
+
+const TOPPINGS = [
+  { id: 'sesame', name: 'Sesame seeds', icon: SVG.top.sesame, note: 'Nutty, classic, the default for a reason.', amount: 2/3, unit: 'cup', addsIngredient: { gramsPerCup: 144 } },
+  { id: 'poppy', name: 'Poppy seeds', icon: SVG.top.poppy, note: 'Earthy, slightly bitter, deeply traditional.', amount: 1/4, unit: 'cup', addsIngredient: { gramsPerCup: 145 } },
+  { id: 'everything', name: 'Everything mix', icon: SVG.top.everything, note: 'Sesame, poppy, garlic, onion, salt — the works.', amount: 1/3, unit: 'cup', addsIngredient: { gramsPerCup: 140 } },
+  { id: 'flaky', name: 'Flaky sea salt', icon: SVG.top.flaky, note: 'Savory contrast — beautiful with honey butter.', amount: 2, unit: 'tbsp', addsIngredient: { gramsPerCup: 220 } },
+  { id: 'pearl', name: 'Pearl sugar', icon: SVG.top.pearl, note: 'Sweet crunch — leans dessert-ward, in a good way.', amount: 1/4, unit: 'cup', addsIngredient: { gramsPerCup: 200 } },
+  { id: 'cinnamon', name: 'Cinnamon sugar', icon: SVG.top.cinnamon, note: 'Sweet & cozy — think Rosh Hashanah.', amount: 1/4, unit: 'cup', addsIngredient: { gramsPerCup: 200 } },
+  { id: 'zaatar', name: "Za'atar", icon: SVG.top.zaatar, note: 'Herbal, savory, a Middle Eastern twist.', amount: 3, unit: 'tbsp', addsIngredient: { gramsPerCup: 100 } },
+  { id: 'allium', name: 'Dried onion / garlic', icon: SVG.top.onion, note: 'Toasty and aromatic when baked.', amount: 3, unit: 'tbsp', addsIngredient: { gramsPerCup: 90 } },
+  { id: 'plain', name: 'Plain (egg wash only)', icon: SVG.top.plain, note: 'Glossy and unadorned — let the bread sing.', amount: 0, unit: '', addsIngredient: null }
+];
+
+const BRAIDS = [
+  {
+    id: '3', name: '3-strand braid', diff: 'Easy peasy', diffClass: 'easy', illo: SVG_LOCAL.braid3,
+    over: 'Outer strand → over the middle. Repeat, alternating sides.',
+    video: 'CEAqnqRrGFM',
+    description: 'Three plump strands, like braiding hair. Great for first-timers.'
+  },
+  {
+    id: '4', name: '4-strand braid', diff: 'Intermediate', diffClass: 'mid', illo: SVG_LOCAL.braid4,
+    over: 'Pattern: 4 over 2, 1 over 3, 2 over 3. Repeat.',
+    video: 'llhB1eNh580', start: 66,
+    description: 'A pleasingly chunky four-strand. Looks fancy; is friendlier than it seems.'
+  },
+  {
+    id: '6', name: '6-strand braid', diff: 'Show-off', diffClass: 'hard', illo: SVG_LOCAL.braid6,
+    over: 'Classic Shabbat sequence: 1→6, 5→2, 6→1, 2→5. Repeat.',
+    video: 'NQvZBwBJ5Uo',
+    description: 'The traditional showpiece. Tall, photogenic, deeply satisfying.'
+  },
+  {
+    id: 'circle', name: 'Round (circle) braid', diff: 'Cozy & festive', diffClass: 'mid', illo: SVG_LOCAL.braidCircle,
+    over: 'Braid one long 3-strand rope, then coil it into a spiral, tucking the tail under.',
+    video: 'WM7fQMY7EUQ',
+    description: 'A round Rosh Hashanah-style loaf — symbolic of the year coming full circle. Sweet and simple to coil.'
+  }
+];
+
+const TIPS = [
+  { title: 'The poke test', body: 'Lightly flour a fingertip and gently poke the dough about ½ inch deep. If it springs back slowly and leaves a small dent — perfectly proofed. Springs back fast? Give it 15 more minutes. Stays dented? Bake right now.', svg: SVG.tip.poke },
+  { title: "Why isn't my dough rising?", body: 'Most often: the water was too hot (above ~110°F kills yeast) or the kitchen is chilly. Try a 200°F-warmed-then-OFF oven with the door cracked, or a sunny windowsill. Old yeast is also a culprit — bloom a pinch in warm sweet water as a test.', svg: SVG.tip.no_rise },
+  { title: 'Freezing & make-ahead', body: 'Freeze braided loaves after the first rise (before the second). Wrap in plastic + foil. Thaw overnight in the fridge, then bring to room temp; the second rise will run 1.5–2.5 hours since it has to wake up first.', svg: SVG.tip.freezer },
+  { title: 'Keeping the loaves happy', body: 'Once cooled, wrap in a clean tea towel — not plastic — for 1–2 days at room temp. For longer, slice and freeze. Stale challah is a feature, not a bug: French toast, bread pudding, or croutons.', svg: SVG.tip.storage }
+];
+
+const SCROLL_TIPS = [
+  {
+    id: 'tip-tools',
+    targetSelector: '[aria-labelledby="checklistHead"]',
+    color: 'sage',
+    title: 'Mise en place',
+    body: 'Pull every tool to the counter before you start. Once the dough is on your hands, you do NOT want to be hunting for the pastry brush.'
+  },
+  {
+    id: 'tip-yeast',
+    targetSelector: '[aria-labelledby="ingHead"]',
+    color: 'butter',
+    title: 'Yeast loves a warm bath',
+    body: 'Aim for ~100°F water — bath-warm, not hot-tub-hot. Above 115°F you start cooking the yeast, and a sluggish rise follows.'
+  },
+  {
+    id: 'tip-flour',
+    targetSelector: '[aria-labelledby="ingHead"]',
+    threshold: 0.4,
+    color: 'rose',
+    title: 'Spoon-and-level your flour',
+    body: 'Scooping packs the cup and adds 20–30 g of flour you didn\'t mean to use. Spoon flour in lightly, then sweep with a knife. Drier dough → denser challah.'
+  },
+  {
+    id: 'tip-rise',
+    targetSelector: '[aria-labelledby="riseHead"]',
+    color: 'blue',
+    title: 'Cold kitchen?',
+    body: 'A microwave with a steaming mug of water inside, or an oven warmed to 200°F then turned OFF (door cracked), is the cosiest proofing box you\'ll ever build.'
+  },
+  {
+    id: 'tip-braid',
+    targetSelector: '[aria-labelledby="braidHead"]',
+    color: 'lavender',
+    title: 'Pinch and tuck',
+    body: 'Pinch the strands firmly together at the top, then tuck the seam UNDER the loaf. As it rises and bakes, the braid stays tidy instead of unraveling.'
+  },
+  {
+    id: 'tip-toppings',
+    targetSelector: '[aria-labelledby="topHead"]',
+    color: 'terra',
+    title: 'Press, don\'t sprinkle',
+    body: 'After egg-washing, gently press toppings into the dough with your palm. They\'ll cling through the rise and bake instead of jumping ship in the oven.'
+  },
+  {
+    id: 'tip-bake',
+    targetSelector: '[aria-labelledby="stepsHead"]',
+    color: 'rose',
+    title: 'Two egg washes = bakery shine',
+    body: 'Brush once after braiding, let it dry for 5 minutes, then brush again right before baking. The second coat is what makes that deep, glossy mahogany crust.'
+  },
+  {
+    id: 'tip-cool',
+    targetSelector: '[aria-labelledby="stepsHead"]',
+    threshold: 0.6,
+    color: 'sage',
+    title: 'Let it rest!',
+    body: 'I know, I KNOW. But cutting hot challah gums up the crumb. Give it 20 minutes on a rack — the steam finishes setting the inside.'
+  },
+  {
+    id: 'tip-leftovers',
+    targetSelector: '[aria-labelledby="tipsHead"]',
+    color: 'butter',
+    title: 'Day-old gold',
+    body: 'Tomorrow\'s slightly-stale challah makes the world\'s best French toast. Soak it in custard a little longer than you would soft bread — it can take it.'
+  }
+];
+
+// =================================================================
+// washDynamic — step-5 illustration that reflects the chosen toppings.
+// Defined here so it closes over TOPPINGS without needing it as an arg.
+// =================================================================
+SVG_LOCAL.steps.washDynamic = (toppingIds) => {
+  const loafBase = `
+    <ellipse cx="120" cy="106" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/>
+    <ellipse cx="120" cy="78" rx="80" ry="22" fill="#E9C387" stroke="#7E4A2E" stroke-width="2.5"/>
+    <g stroke="#7E4A2E" stroke-width="2" fill="none">
+      <path d="M50 78 Q60 68, 70 78 Q80 88, 90 78 Q100 68, 110 78 Q120 88, 130 78 Q140 68, 150 78 Q160 88, 170 78 Q180 68, 190 78"/>
+    </g>
+    <ellipse cx="120" cy="74" rx="62" ry="6" fill="#FBF5E8" opacity="0.4"/>
+  `;
+  const brushArt = `
+    <path d="M150 30 L150 50 Q150 56, 156 56 L166 56 Q172 56, 172 50 L172 30 Z" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="161" cy="40" r="3" fill="#F4DC9A"/>
+    <path d="M155 56 Q161 64, 167 56" stroke="#4A3A2A" stroke-width="2" fill="#F4DC9A"/>
+    <line x1="161" y1="64" x2="161" y2="74" stroke="#F4DC9A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M158 70 Q161 76, 164 72" stroke="#F4DC9A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  `;
+  const positions = [
+    [62, 76], [74, 80], [86, 76], [98, 80], [110, 76], [122, 80], [134, 76], [146, 80], [158, 76], [172, 80], [184, 76],
+    [68, 84], [80, 86], [92, 84], [104, 86], [116, 84], [128, 86], [140, 84], [152, 86], [164, 84], [178, 86],
+    [70, 70], [82, 72], [94, 70], [106, 72], [118, 70], [130, 72], [142, 70], [154, 72], [166, 70], [180, 72]
+  ];
+  const tops = TOPPINGS.filter(t => toppingIds.has(t.id) && t.id !== 'plain');
+  let topDots = '';
+  if (tops.length === 0) {
+    topDots = `<path d="M64 70 Q120 64, 176 70" stroke="#FBF5E8" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round"/><path d="M70 84 Q120 88, 170 84" stroke="#FBF5E8" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>`;
+  } else {
+    const perTop = Math.max(6, Math.floor(positions.length / tops.length));
+    tops.forEach((t, idx) => {
+      const slice = [];
+      for (let i = idx; i < positions.length; i += tops.length) slice.push(positions[i]);
+      slice.slice(0, perTop).forEach(([x, y], j) => {
+        if (t.id === 'sesame') topDots += `<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.2" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="0.5"/>`;
+        else if (t.id === 'poppy') topDots += `<circle cx="${x}" cy="${y}" r="1.4" fill="#5E4E80"/>`;
+        else if (t.id === 'everything') {
+          const pick = (j + idx) % 4;
+          if (pick === 0) topDots += `<ellipse cx="${x}" cy="${y}" rx="1.5" ry="2" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="0.4"/>`;
+          else if (pick === 1) topDots += `<circle cx="${x}" cy="${y}" r="1.3" fill="#5E4E80"/>`;
+          else if (pick === 2) topDots += `<rect x="${x-1.5}" y="${y-1}" width="3" height="2" fill="#C28867" stroke="#7E4A2E" stroke-width="0.4"/>`;
+          else topDots += `<polygon points="${x-1.5},${y} ${x},${y-1.8} ${x+1.5},${y} ${x},${y+1.5}" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="0.4"/>`;
+        }
+        else if (t.id === 'flaky') topDots += `<polygon points="${x-2},${y} ${x},${y-2.4} ${x+2},${y} ${x},${y+2}" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="0.5"/>`;
+        else if (t.id === 'pearl') topDots += `<circle cx="${x}" cy="${y}" r="1.8" fill="#FBF5E8" stroke="#4A3A2A" stroke-width="0.6"/><circle cx="${x-0.4}" cy="${y-0.4}" r="0.5" fill="#FBF5E8"/>`;
+        else if (t.id === 'cinnamon') topDots += `<circle cx="${x}" cy="${y}" r="1.4" fill="#7E4A2E"/>`;
+        else if (t.id === 'zaatar') topDots += `<ellipse cx="${x}" cy="${y}" rx="1.4" ry="1.9" fill="#94B388" stroke="#4F6F4A" stroke-width="0.5"/>`;
+        else if (t.id === 'allium') topDots += `<rect x="${x-1.6}" y="${y-1}" width="3.2" height="2" rx="0.6" fill="#C28867" stroke="#7E4A2E" stroke-width="0.5"/>`;
+      });
+    });
+  }
+  return `<svg viewBox="0 0 240 120" role="img" aria-label="A loaf brushed with egg wash and sprinkled with the chosen toppings">${loafBase}${topDots}${brushArt}</svg>`;
+};
+
+// =================================================================
+// STEPS — pure function. The shell calls STEPS(state, helpers) on
+// every render. helpers contains: riseFactor, formatHours,
+// selectedBraidLabel, selectedToppingsLabel, getCurrentRiseSeconds.
+// Returning a fresh array on each call keeps step copy adaptive
+// to current temp/humidity/braid/toppings.
+// =================================================================
+const STEPS = (state, helpers) => {
+  const { riseFactor, formatHours, selectedBraidLabel, selectedToppingsLabel, getCurrentRiseSeconds } = helpers;
+  const f = riseFactor(state.tempF, state.humid);
+  return [
+    {
+      id: 'bloom', title: 'Wake the yeast',
+      body: `Whisk the [[yeast]] into the [[water]] (around 100°F — bath-warm, not hot). Let it sit until it looks foamy and a little ${state.tempF < 70 ? 'hesitant' : 'lively'} — about 5 to 10 minutes.`,
+      illo: SVG_LOCAL.steps.bloom,
+      timer: { id: 'bloom', label: '5–10 min', seconds: 7 * 60 }
+    },
+    {
+      id: 'mix', title: 'Make a dough',
+      body: 'Add the [[flour]] and [[flour_ww]], [[eggs]], [[sugar]], [[honey]], [[salt]], and [[oil]] to the bloomed [[yeast]] mixture. Mix until it comes together into a soft, slightly tacky dough. Knead 8–10 minutes by hand or 5–6 in a stand mixer with the dough hook.',
+      illo: SVG_LOCAL.steps.mix
+    },
+    {
+      id: 'rise1', title: 'First rise',
+      body: `Lightly oil the bowl, turn the dough to coat, cover, and let it rise until roughly doubled. At <strong>${state.tempF}°F, ${state.humid}% RH</strong>, that's about <strong>${formatHours(2 * f)} – ${formatHours(3 * f)}</strong>.`,
+      illo: SVG_LOCAL.steps.rise1,
+      timer: { id: 'firstRise', label: 'Adaptive', seconds: getCurrentRiseSeconds('firstRise') }
+    },
+    {
+      id: 'braid', title: 'Divide & braid',
+      body: `Turn the dough out, divide it in half, and shape each half into ${selectedBraidLabel()}. Place the braided loaves on parchment-lined sheet pans, cover loosely, and let them rise again — about <strong>${formatHours(1 * f)} – ${formatHours(1.5 * f)}</strong> in today's kitchen.`,
+      illo: SVG_LOCAL.steps.braid,
+      timer: { id: 'secondRise', label: 'Adaptive', seconds: getCurrentRiseSeconds('secondRise') }
+    },
+    {
+      id: 'wash', title: 'Egg wash & top',
+      body: `Beat 1 [[eggwash]] with 1 tsp water and brush the loaves all over — into every nook of the braid. Then ${selectedToppingsLabel()}.`,
+      illo: SVG_LOCAL.steps.washDynamic(state.toppings)
+    },
+    {
+      id: 'preheat', title: 'Preheat the oven',
+      body: 'Heat your oven to <strong>425°F (220°C)</strong>. Place a small metal pan on the bottom rack — you\'ll add boiling water to it just before baking, for steam.',
+      illo: SVG_LOCAL.steps.preheat
+    },
+    {
+      id: 'bake', title: 'Bake',
+      body: 'Slide the loaves onto the middle rack. Carefully pour ½ cup of boiling water into the bottom pan (mind the steam!). Bake <strong>22–25 minutes</strong>, until deeply golden — almost too dark, in the most beautiful way.',
+      illo: SVG_LOCAL.steps.bake,
+      timer: { id: 'bake', label: '22–25 min', seconds: 23 * 60 }
+    },
+    {
+      id: 'cover', title: 'Cover & rest',
+      body: 'Pull them out and cover the loaves immediately with a clean cloth (this gives the crust its signature chewy-not-cracker quality). Keep covered until you serve.',
+      illo: SVG_LOCAL.steps.cover
+    }
+  ];
+};
+
+const INITIAL_STATE = { loaves: 2, braid: '3', toppings: ['sesame'] };
+
+window.__RECIPE__ = {
+  SVG_LOCAL, INGREDIENTS, TOOLS, STEP_USES, TOPPINGS, BRAIDS,
+  TIPS, SCROLL_TIPS, STEPS, INITIAL_STATE
+};
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner {
+    max-width: 540px; margin: 24px auto; padding: 16px 20px;
+    background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px;
+    text-align: center; font-size: 1rem; line-height: 1.5;
+  }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#alex-challah">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#alex-challah">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

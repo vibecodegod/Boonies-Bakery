@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(exit 1)",
+      "Bash(mv /Users/alexanderrosenthal/Documents/Challah /Users/alexanderrosenthal/Documents/Recipes)",
+      "Bash(mv \"/Users/alexanderrosenthal/Documents/Recipes/challah.html\" \"/Users/alexanderrosenthal/Documents/Recipes/Alex's Challah.html\")",
+      "Read(//Users/alexanderrosenthal/Documents/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -m http.server 8000)",
+      "Bash(awk -F'[. =]' '{print $3}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8000/recipe-shell.html)",
+      "Bash(curl -s \"http://localhost:8000/recipes/bolognese.html\")",
+      "Bash(mkdir -p /Users/alexanderrosenthal/Documents/Shared/Recipes/.claude)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

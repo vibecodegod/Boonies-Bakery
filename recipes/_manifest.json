@@ -1,0 +1,224 @@
+[
+  {
+    "id": "alex-challah",
+    "title": "Alex's Award Winning Challah",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"16\" cy=\"22\" rx=\"13\" ry=\"5\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><path d=\"M5 20 Q9 16, 14 20 Q19 24, 24 20 Q27 18, 28 20\" stroke=\"#7E4A2E\" stroke-width=\"1.4\" fill=\"none\"/></svg>"
+  },
+  {
+    "id": "crunchy-cornflake-toffee-cookies",
+    "title": "Crunchy Cornflake Toffee Cookies",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#F4DC9A\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#7E4A2E\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#7E4A2E\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#7E4A2E\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#7E4A2E\"/></svg>"
+  },
+  {
+    "id": "dark-chocolate-pb-fluff-cookies",
+    "title": "Dark Chocolate + Peanut Butter + Marshmallow Fluff Cookies",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#3A1F0F\" stroke=\"#1A0F08\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#FBF5E8\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#FBF5E8\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#FBF5E8\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "whisky-brown-butter-smores-cookies",
+    "title": "Whisky Brown Butter S'mores Cookies",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#C28867\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#3A1F0F\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#3A1F0F\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#3A1F0F\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#3A1F0F\"/></svg>"
+  },
+  {
+    "id": "chewy-capn-crunch-cookies",
+    "title": "Chewy Cap'n Crunch Cookies",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#F4DC9A\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#E8C56A\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#E8C56A\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#E8C56A\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#E8C56A\"/></svg>"
+  },
+  {
+    "id": "green-bean-casserole",
+    "title": "Green Bean Casserole",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"11\" width=\"24\" height=\"14\" rx=\"2\" fill=\"#C5DAE2\" stroke=\"#4F7280\" stroke-width=\"1.6\"/><rect x=\"6\" y=\"13\" width=\"20\" height=\"10\" fill=\"#94B388\"/></svg>"
+  },
+  {
+    "id": "claire-saffitz-pie-crust",
+    "title": "Claire Saffitz Pie Crust",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 24 L16 6 L27 24 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M7 22 L16 9 L25 22 Z\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "chocolate-pecan-pie",
+    "title": "Chocolate Pecan Pie",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 24 L16 6 L27 24 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M7 22 L16 9 L25 22 Z\" fill=\"#3A1F0F\"/></svg>"
+  },
+  {
+    "id": "caramelized-honey-pumpkin-pie",
+    "title": "Caramelized Honey Pumpkin Pie",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 24 L16 6 L27 24 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M7 22 L16 9 L25 22 Z\" fill=\"#C28867\"/></svg>"
+  },
+  {
+    "id": "chewy-caramel",
+    "title": "Chewy Caramel",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"9\" y=\"10\" width=\"14\" height=\"18\" rx=\"2\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"14\" width=\"12\" height=\"13\" fill=\"#C28867\"/><path d=\"M16 4 L18 10 L14 10 Z\" fill=\"#C28867\" stroke=\"#7E4A2E\" stroke-width=\"1.2\"/></svg>"
+  },
+  {
+    "id": "milk-bar-pumpkin-pie-crust",
+    "title": "Milk Bar Pumpkin Pie Crust",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 24 L16 6 L27 24 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M7 22 L16 9 L25 22 Z\" fill=\"#F4DC9A\"/></svg>"
+  },
+  {
+    "id": "streusel-whipped-cream-assembly",
+    "title": "Streusel, Whipped Cream & Pie Assembly",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 24 L16 6 L27 24 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M7 22 L16 9 L25 22 Z\" fill=\"#F5EBDC\"/></svg>"
+  },
+  {
+    "id": "cheeseburger-sliders",
+    "title": "Cheeseburger Sliders",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"16\" cy=\"20\" rx=\"13\" ry=\"6\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><path d=\"M5 18 Q9 14, 14 18 Q19 22, 24 18 Q27 16, 28 18\" stroke=\"#7E4A2E\" stroke-width=\"1.4\" fill=\"none\"/></svg>"
+  },
+  {
+    "id": "potato-salad",
+    "title": "Potato Salad",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#94B5C0\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#FBF5E8\" stroke=\"#94B5C0\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "cookie-cake",
+    "title": "Cookie Cake",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"8\" y=\"14\" width=\"16\" height=\"14\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"19\" width=\"16\" height=\"2\" fill=\"#F4DC9A\"/><path d=\"M6 14 Q9 10, 12 14 Q15 10, 20 14 Q23 10, 26 14 L24 16 L8 16 Z\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "buttercream-frosting",
+    "title": "Buttercream Frosting",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"8\" y=\"14\" width=\"16\" height=\"14\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"19\" width=\"16\" height=\"2\" fill=\"#F4DC9A\"/><path d=\"M6 14 Q9 10, 12 14 Q15 10, 20 14 Q23 10, 26 14 L24 16 L8 16 Z\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "la-galbi",
+    "title": "LA Galbi",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"16\" cy=\"20\" rx=\"12\" ry=\"4\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><ellipse cx=\"16\" cy=\"20\" rx=\"9\" ry=\"2.5\" fill=\"#F5EBDC\" stroke=\"#7E4A2E\" stroke-width=\"1\"/><circle cx=\"13\" cy=\"19\" r=\"1.2\" fill=\"#7E4A2E\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\" fill=\"#C28867\"/></svg>"
+  },
+  {
+    "id": "bolognese",
+    "title": "Bolognese",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#9C5E5E\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "zucchine-alla-scapece",
+    "title": "Zucchine alla Scapece",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"16\" cy=\"20\" rx=\"12\" ry=\"4\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><ellipse cx=\"16\" cy=\"20\" rx=\"9\" ry=\"2.5\" fill=\"#F5EBDC\" stroke=\"#7E4A2E\" stroke-width=\"1\"/><circle cx=\"13\" cy=\"19\" r=\"1.2\" fill=\"#94B388\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\" fill=\"#C28867\"/></svg>"
+  },
+  {
+    "id": "gochujang-miso-chicken",
+    "title": "Gochujang Miso Chicken with Rice & Broth",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#9C5E5E\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "the-cookies",
+    "title": "THE Cookies",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#E9C387\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#3A1F0F\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#3A1F0F\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#3A1F0F\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#3A1F0F\"/></svg>"
+  },
+  {
+    "id": "frito-cowboy-cabbage",
+    "title": "Frito Cowboy Cabbage",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#94B388\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "buffalo-wings",
+    "title": "Buffalo Wings",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M14 22 Q10 18, 12 12 Q16 10, 20 14 Q22 18, 18 22 Q16 24, 14 22 Z\" fill=\"#9C5E5E\" stroke=\"#7E4A2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"1\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "lemon-pepper-wings",
+    "title": "Lemon Pepper Wings",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M14 22 Q10 18, 12 12 Q16 10, 20 14 Q22 18, 18 22 Q16 24, 14 22 Z\" fill=\"#E8C56A\" stroke=\"#7E4A2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"14\" r=\"1\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "snowballs",
+    "title": "Snowballs",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#FBF5E8\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#FBF5E8\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#FBF5E8\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "flower-pressed-shortbread",
+    "title": "Flower-Pressed Shortbread",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#F4DC9A\" stroke=\"#7E4A2E\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"13\" r=\"1.6\" fill=\"#9C5E5E\"/><circle cx=\"20\" cy=\"14\" r=\"1.8\" fill=\"#9C5E5E\"/><circle cx=\"14\" cy=\"20\" r=\"1.5\" fill=\"#9C5E5E\"/><circle cx=\"21\" cy=\"20\" r=\"1.5\" fill=\"#9C5E5E\"/></svg>"
+  },
+  {
+    "id": "updated-vanilla-cake",
+    "title": "Updated Vanilla Cake",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"8\" y=\"14\" width=\"16\" height=\"14\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"19\" width=\"16\" height=\"2\" fill=\"#F4DC9A\"/><path d=\"M6 14 Q9 10, 12 14 Q15 10, 20 14 Q23 10, 26 14 L24 16 L8 16 Z\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "id": "french-diplomat-creme",
+    "title": "French Diplomat Crème",
+    "category": "sweet",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"11\" y=\"6\" width=\"10\" height=\"3\" rx=\"1\" fill=\"#7E4A2E\"/><rect x=\"10\" y=\"9\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FBF5E8\" stroke=\"#C28867\" stroke-width=\"1.6\"/><rect x=\"11\" y=\"13\" width=\"10\" height=\"13\" fill=\"#FBF5E8\"/></svg>"
+  },
+  {
+    "id": "gochujang-jjigae",
+    "title": "Gochujang Jjigae",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#9C5E5E\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "oyakodon",
+    "title": "Oyakodon",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#F4DC9A\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "liquid-gold-dressing",
+    "title": "Liquid Gold Dressing",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"11\" y=\"6\" width=\"10\" height=\"3\" rx=\"1\" fill=\"#7E4A2E\"/><rect x=\"10\" y=\"9\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FBF5E8\" stroke=\"#8E6A22\" stroke-width=\"1.6\"/><rect x=\"11\" y=\"13\" width=\"10\" height=\"13\" fill=\"#F4DC9A\"/></svg>"
+  },
+  {
+    "id": "marinated-korean-drug-eggs",
+    "title": "Marinated Korean Drug Eggs (Mayak Gyeran)",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"11\" cy=\"18\" rx=\"5\" ry=\"6\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><circle cx=\"11\" cy=\"18\" r=\"2\" fill=\"#F4DC9A\"/><ellipse cx=\"21\" cy=\"18\" rx=\"5\" ry=\"6\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><circle cx=\"21\" cy=\"18\" r=\"2\" fill=\"#F4DC9A\"/></svg>"
+  },
+  {
+    "id": "one-pan-chicken-coconut-corn",
+    "title": "One-Pan Chicken Thighs with Coconut Creamed Corn",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 14 Q5 26, 16 26 Q27 26, 27 14 Z\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"14\" rx=\"11\" ry=\"2.5\" fill=\"#F4DC9A\" stroke=\"#7E4A2E\" stroke-width=\"1.5\"/></svg>"
+  },
+  {
+    "id": "chicken-salad",
+    "title": "Chicken Salad",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><ellipse cx=\"16\" cy=\"20\" rx=\"12\" ry=\"4\" fill=\"#FBF5E8\" stroke=\"#7E4A2E\" stroke-width=\"1.6\"/><ellipse cx=\"16\" cy=\"20\" rx=\"9\" ry=\"2.5\" fill=\"#F5EBDC\" stroke=\"#7E4A2E\" stroke-width=\"1\"/><circle cx=\"13\" cy=\"19\" r=\"1.2\" fill=\"#9C5E5E\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\" fill=\"#C28867\"/></svg>"
+  },
+  {
+    "id": "roasted-honey-thyme-carrots",
+    "title": "Roasted Carrots with Honey and Thyme",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"10\" width=\"24\" height=\"14\" rx=\"2\" fill=\"#94B5C0\" stroke=\"#4A3A2A\" stroke-width=\"1.6\"/><circle cx=\"11\" cy=\"17\" r=\"2\" fill=\"#C28867\"/><circle cx=\"17\" cy=\"17\" r=\"2\" fill=\"#C28867\"/><circle cx=\"23\" cy=\"17\" r=\"2\" fill=\"#C28867\"/></svg>"
+  },
+  {
+    "id": "roast-chicken",
+    "title": "Roast Chicken",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><path d=\"M9 22 Q11 12, 16 10 Q21 12, 23 22 Z\" fill=\"#C28867\" stroke=\"#7E4A2E\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"15\" rx=\"5\" ry=\"2\" fill=\"#7E4A2E\" opacity=\"0.5\"/></svg>"
+  },
+  {
+    "id": "duck-fat-potatoes",
+    "title": "Ultra Crispy Roasted Duck Fat Potatoes",
+    "category": "savory",
+    "icon": "<svg viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"10\" width=\"24\" height=\"14\" rx=\"2\" fill=\"#94B5C0\" stroke=\"#4A3A2A\" stroke-width=\"1.6\"/><circle cx=\"11\" cy=\"17\" r=\"2\" fill=\"#E9C387\"/><circle cx=\"17\" cy=\"17\" r=\"2\" fill=\"#E9C387\"/><circle cx=\"23\" cy=\"17\" r=\"2\" fill=\"#E9C387\"/></svg>"
+  }
+]

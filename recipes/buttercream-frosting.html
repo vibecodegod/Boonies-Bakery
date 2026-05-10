@@ -1,0 +1,109 @@
+<!--
+  buttercream-frosting.html — content file for "Buttercream Frosting". Categorized as sweet.
+  Loaded by /recipe-shell.html via #buttercream-frosting. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buttercream Frosting</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "buttercream-frosting",
+  "title": "Buttercream Frosting",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Whipped white, vanilla-forward",
+  "kicker": "Cakes & cookies' best friend",
+  "tagline": "Beaten until almost white — seven minutes of patience, eight cups of payoff.",
+  "totalTime": "~10 minutes",
+  "yield": "Frosts 1 layer cake",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "whip-stage",
+    "mixer-method",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cups",
+      "default": 4,
+      "min": 1,
+      "max": 12
+    },
+    "whip-stage": {
+      "target": 2
+    },
+    "mixer-method": {
+      "methods": [
+        {
+          "id": "paddle",
+          "label": "Stand mixer (paddle)",
+          "time": "~7 min",
+          "tip": "Beat on medium-high until almost white. Don't skimp on this — it's where the airy texture comes from."
+        },
+        {
+          "id": "hand",
+          "label": "Hand mixer",
+          "time": "8–10 min",
+          "tip": "Doable, but plan to babysit. Stop and scrape often."
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "1 week",
+      "freezer": "3 months",
+      "fridgeTip": "Bring to room temp + re-whip before using.",
+      "freezerTip": "Thaw in fridge overnight, then re-whip."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cake slice"><ellipse cx="120" cy="124" rx="72" ry="4" fill="rgba(74,58,42,0.12)"/><path d="M62 116 L62 56 Q62 50, 68 50 L172 50 Q178 50, 178 56 L178 116 Z" fill="#FBF5E8" stroke="#8E6A22" stroke-width="2.5" stroke-linejoin="round"/><rect x="62" y="78" width="116" height="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.4"/><rect x="62" y="100" width="116" height="6" fill="#F4DC9A" stroke="#8E6A22" stroke-width="1.4"/><path d="M58 50 Q70 40, 82 50 Q94 40, 106 50 Q118 40, 130 50 Q142 40, 154 50 Q166 40, 178 50 Q190 40, 184 56 L62 56 Q56 56, 58 50 Z" fill="#FBF5E8" stroke="#8E6A22" stroke-width="2.5" stroke-linejoin="round"/><circle cx="90" cy="42" r="3" fill="#8E6A22"/><circle cx="120" cy="38" r="3" fill="#8E6A22"/><circle cx="150" cy="42" r="3" fill="#8E6A22"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 cup unsalted butter, room temperature",
+  "3.5 cups (420g) powdered sugar",
+  "3 teaspoons pure vanilla extract",
+  "2 tablespoons heavy cream, room temperature",
+  "Pinch of salt"
+];
+
+  const STEPS_SIMPLE = [
+  "In a stand mixer with the paddle, cream butter on medium-high ~7 minutes until creamy and almost white.",
+  "On low, add sifted powdered sugar one cup at a time, scraping after each addition; let each cup fully incorporate.",
+  "Add vanilla, cream, and salt; mix on low another minute until fully incorporated."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#buttercream-frosting">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#buttercream-frosting">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

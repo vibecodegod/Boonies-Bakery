@@ -1,0 +1,120 @@
+<!--
+  french-diplomat-creme.html — content file for "French Diplomat Crème". Categorized as sweet.
+  Loaded by /recipe-shell.html via #french-diplomat-creme. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>French Diplomat Crème</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "french-diplomat-creme",
+  "title": "French Diplomat Crème",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Pastry cream lightened with whipped cream",
+  "kicker": "Fills tarts, choux, and dreams",
+  "tagline": "Pastry cream lightened with whipped cream — the diplomat solves every dessert problem.",
+  "totalTime": "~2 hours including cool",
+  "yield": "Fills 1 tart",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "whip-stage",
+    "chill",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "tarts",
+      "default": 1,
+      "min": 1,
+      "max": 4
+    },
+    "whip-stage": {
+      "target": 1
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "1 hr",
+          "sec": 3600
+        },
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "3 days",
+      "freezer": "Not recommended",
+      "fridgeTip": "Press plastic wrap on the surface.",
+      "freezerTip": "Pastry cream weeps after thawing."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Caramel"><ellipse cx="120" cy="124" rx="60" ry="4" fill="rgba(74,58,42,0.12)"/><rect x="70" y="40" width="100" height="80" rx="6" fill="#FBF5E8" stroke="#C28867" stroke-width="3"/><rect x="74" y="60" width="92" height="56" fill="#FBF5E8" opacity="0.92"/><path d="M120 22 Q126 32, 134 28 Q138 36, 144 38 L144 50 Q132 56, 120 50 Q108 56, 96 50 L96 38 Q102 36, 106 28 Q114 32, 120 22 Z" fill="#FBF5E8" stroke="#C28867" stroke-width="2" stroke-linejoin="round"/><ellipse cx="120" cy="22" rx="6" ry="3" fill="#FBF5E8" stroke="#C28867" stroke-width="1.5"/><ellipse cx="120" cy="56" rx="44" ry="3" fill="#FBF5E8" opacity="0.4"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "2.05 cups whole milk",
+  "4 large egg yolks",
+  "1 large egg",
+  "0.35 cups corn starch",
+  "3/4 cup granulated sugar",
+  "1/2 teaspoon fine sea salt",
+  "1 teaspoon vanilla extract or paste",
+  "2 tablespoons unsalted butter"
+];
+
+  const STEPS_SIMPLE = [
+  "In a medium saucepan, heat the milk just to a boil.",
+  "In a separate bowl, whisk yolks, whole egg, cornstarch, sugar, and salt.",
+  "Once the milk reaches scalding, slowly stream into the egg mixture, whisking constantly.",
+  "Return the tempered mixture to the saucepan and cook, whisking, until thickened.",
+  "Cook 1–2 more minutes to remove cornstarch taste.",
+  "Off heat, whisk in vanilla and butter until silky.",
+  "Strain through a sieve to remove any cooked bits.",
+  "Press plastic wrap directly on the surface to prevent skin.",
+  "Cool to room temp, then chill completely.",
+  "Whisk the cold pastry cream smooth with an electric mixer.",
+  "Whip cold heavy cream to medium peaks; fold gently into the pastry cream."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#french-diplomat-creme">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#french-diplomat-creme">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

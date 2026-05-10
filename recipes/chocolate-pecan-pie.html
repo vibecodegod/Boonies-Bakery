@@ -1,0 +1,115 @@
+<!--
+  chocolate-pecan-pie.html — content file for "Chocolate Pecan Pie". Categorized as sweet.
+  Loaded by /recipe-shell.html via #chocolate-pecan-pie. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Pecan Pie</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "chocolate-pecan-pie",
+  "title": "Chocolate Pecan Pie",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Bittersweet ganache meets toasty pecans in a flaky crust",
+  "kicker": "The pie that vanished in seconds",
+  "tagline": "Bittersweet ganache, toasty pecans, and a flaky crust — the table-stealer.",
+  "totalTime": "~3 hours including cool",
+  "yield": "1 (9-inch) pie",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "bake-color",
+    "chill",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "slices",
+      "default": 8,
+      "min": 4,
+      "max": 12
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "2 hr (cool)",
+          "sec": 7200
+        },
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "4 days",
+      "freezer": "2 months",
+      "fridgeTip": "Cover loosely once fully cool.",
+      "freezerTip": "Wrap whole pie in plastic + foil."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Pie"><ellipse cx="120" cy="120" rx="92" ry="8" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="86" rx="92" ry="22" fill="#E9C387" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="78" rx="76" ry="14" fill="#3A1F0F" stroke="#7E4A2E" stroke-width="2"/><path d="M48 80 Q56 70, 64 80 Q72 90, 80 80" stroke="#7E4A2E" stroke-width="1.5" fill="none" opacity="0.5"/><path d="M160 80 Q168 70, 176 80 Q184 90, 192 80" stroke="#7E4A2E" stroke-width="1.5" fill="none" opacity="0.5"/><g fill="#7E4A2E" stroke="#3A1F0F" stroke-width="1"><ellipse cx="80" cy="74" rx="6" ry="4"/><ellipse cx="100" cy="80" rx="6" ry="4"/><ellipse cx="120" cy="74" rx="6" ry="4"/><ellipse cx="140" cy="80" rx="6" ry="4"/><ellipse cx="160" cy="74" rx="6" ry="4"/></g></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "4 tablespoons butter",
+  "3 oz chopped semi-sweet chocolate",
+  "2/3 cup light or dark corn syrup",
+  "3 eggs, lightly whisked",
+  "1/2 cup light brown sugar",
+  "1/4 cup unsweetened cocoa powder",
+  "1/2 teaspoon kosher salt",
+  "1 tablespoon pure vanilla extract",
+  "2 cups coarsely chopped pecans",
+  "1 (9-inch) unbaked or frozen deep-dish pie crust"
+];
+
+  const STEPS_SIMPLE = [
+  "Preheat oven to 350°F.",
+  "In a small saucepan, melt butter and chocolate over medium-low, stirring frequently. Cool slightly.",
+  "In a large bowl, mix corn syrup, eggs, brown sugar, cocoa, salt, and vanilla until smooth. Stir in the melted chocolate and pecans.",
+  "Pour into the pie crust.",
+  "Bake on the center rack 60–70 minutes. Cool at least 2 hours on a wire rack before serving."
+];
+
+  const NOTES = "Vanished from the dessert table in seconds. Should have made two of these.";
+window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    NOTES: NOTES,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#chocolate-pecan-pie">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#chocolate-pecan-pie">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

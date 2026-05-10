@@ -1,0 +1,146 @@
+<!--
+  gochujang-miso-chicken.html — content file for "Gochujang Miso Chicken with Rice & Broth". Categorized as savory.
+  Loaded by /recipe-shell.html via #gochujang-miso-chicken. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gochujang Miso Chicken with Rice & Broth</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "gochujang-miso-chicken",
+  "title": "Gochujang Miso Chicken with Rice & Broth",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Charred thighs over miso-buttered rice with a quick broth",
+  "kicker": "One pan, one pot, one bowl",
+  "tagline": "Charred thighs over miso-buttered rice with a quick gochujang broth — one of those nights.",
+  "totalTime": "~1.5 hours",
+  "yield": "Serves 4",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "doneness",
+    "temp-probe",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "marinade": {
+      "protein": "chicken",
+      "start": 4
+    },
+    "doneness": {
+      "default": "well",
+      "levels": [
+        {
+          "id": "just-cooked",
+          "label": "Just cooked",
+          "detail": "No pink, juicy. 165°F."
+        },
+        {
+          "id": "charred",
+          "label": "Charred edges",
+          "detail": "Broil last 5 min for blackened tips."
+        },
+        {
+          "id": "well",
+          "label": "Char-forward",
+          "detail": "Push the broiler — Korean BBQ energy."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "spice-level": {
+      "default": 2
+    },
+    "storage": {
+      "fridge": "4 days",
+      "freezer": "2 months",
+      "fridgeTip": "Reheat in a hot pan to crisp the skin.",
+      "freezerTip": "Freeze with the broth in separate containers."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><rect x="96" y="64" width="48" height="14" rx="2" fill="#7E4A2E" stroke="#3A1F0F" stroke-width="1.4"/><g fill="#FBF5E8"><rect x="98" y="78" width="4" height="3" rx="0.6"/><rect x="108" y="78" width="4" height="3" rx="0.6"/><rect x="118" y="78" width="4" height="3" rx="0.6"/><rect x="128" y="78" width="4" height="3" rx="0.6"/><rect x="138" y="78" width="4" height="3" rx="0.6"/></g><path d="M88 60 Q92 54, 96 58" stroke="#94B388" stroke-width="2" fill="none"/><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "Chicken:",
+  "1 pack chicken thighs",
+  "3 tablespoons gochujang",
+  "6 tablespoons soy sauce",
+  "2 teaspoons miso paste",
+  "2 tablespoons honey",
+  "1 tablespoon coarsely cracked black pepper",
+  "Neutral oil for frying",
+  "Broth:",
+  "1 white onion, finely chopped",
+  "3 green onions, roughly chopped (greens & whites)",
+  "6 cloves garlic",
+  "1–2 shallots, sliced",
+  "4cm piece of ginger, roughly chopped",
+  "2 tablespoons gochujang",
+  "2 teaspoons sesame oil",
+  "5 cups no-sodium chicken stock",
+  "6 tablespoons soy sauce",
+  "3 tablespoons miso paste",
+  "Rice:",
+  "3 tablespoons butter",
+  "6 garlic cloves, finely chopped",
+  "4.5 tablespoons soy sauce",
+  "1 teaspoon miso paste",
+  "3 cups white rice, washed",
+  "4 cups water"
+];
+
+  const STEPS_SIMPLE = [
+  "Mix gochujang, soy, miso, honey, and pepper. Toss with the chicken; marinate as long as you can.",
+  "Sear thighs in a non-stick pan with neutral oil 6–8 minutes per side, OR roast in a cast iron at 425°F for 20–25 minutes, then broil 5 minutes for char. Spoon any remaining marinade in for the last few minutes.",
+  "Broth: dry-roast onion, green onion, garlic, shallots, and ginger until charred.",
+  "Add gochujang and sesame oil; mix to combine; add water, soy, and miso. Lid on, simmer while you make the rice.",
+  "Rice: melt butter, sweat garlic, then add soy and miso. Stir in washed rice and water. Simmer with lid ajar until liquid has cooked off and rice is fluffy.",
+  "Serve rice in a bowl, ladle broth through a sieve around it, top with chicken, beans, and spring onion. Sesame seeds on top."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#gochujang-miso-chicken">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#gochujang-miso-chicken">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

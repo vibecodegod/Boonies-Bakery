@@ -1,0 +1,117 @@
+<!--
+  the-cookies.html — content file for "THE Cookies". Categorized as sweet.
+  Loaded by /recipe-shell.html via #the-cookies. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE Cookies</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "the-cookies",
+  "title": "THE Cookies",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "The brown-butter chocolate chip we keep coming back to",
+  "kicker": "The platonic ideal",
+  "tagline": "The chocolate chip cookie. Not \"a\"; \"THE.\" Brown-butter, chilled, pan-banged into ridges.",
+  "totalTime": "~2 hours including chill",
+  "yield": "~10 cookies",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "brown-butter",
+    "pan-bang",
+    "bake-color"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 10,
+      "min": 4,
+      "max": 36,
+      "step": 2
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "15 min (freeze)",
+          "sec": 900
+        },
+        {
+          "label": "25 min (fridge)",
+          "sec": 1500
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cookie"><ellipse cx="120" cy="124" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><circle cx="120" cy="74" r="48" fill="#E9C387" stroke="#7E4A2E" stroke-width="3"/><circle cx="120" cy="74" r="44" fill="none" stroke="#7E4A2E" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/><circle cx="92" cy="62" r="6" fill="#3A1F0F"/><circle cx="120" cy="68" r="7" fill="#7E4A2E"/><circle cx="148" cy="60" r="6" fill="#3A1F0F"/><circle cx="106" cy="84" r="5" fill="#7E4A2E"/><circle cx="138" cy="86" r="6" fill="#3A1F0F"/><circle cx="160" cy="76" r="5" fill="#3A1F0F"/><circle cx="80" cy="80" r="5" fill="#7E4A2E"/><path d="M44 36 Q48 28, 54 32" stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M192 30 Q196 22, 202 26" stroke="#E5BFBF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "2 cups all-purpose flour",
+  "1/2 teaspoon baking soda",
+  "1 teaspoon cornstarch",
+  "3/4 teaspoon salt",
+  "1 cup + 2 tablespoons unsalted butter",
+  "3/4 cup granulated sugar",
+  "3/4 cup packed brown sugar",
+  "1 large egg",
+  "1 large egg yolk",
+  "3 teaspoons pure vanilla extract",
+  "2 tablespoons milk",
+  "8 oz bittersweet chocolate",
+  "4 oz milk chocolate"
+];
+
+  const STEPS_SIMPLE = [
+  "Preheat to 350°F. Line two sheets with parchment.",
+  "Brown the butter; transfer to a heatproof bowl and let cool ~10 minutes.",
+  "Whisk together flour, baking soda, salt, and cornstarch.",
+  "In a stand mixer, beat brown butter with both sugars on medium 2–3 minutes until light and fluffy.",
+  "Scrape, add the whole egg, mix 15–20 seconds. Add the yolk, repeat. Scrape; add vanilla and milk; mix on low until smooth and glossy.",
+  "Add dry ingredients; mix on low to a soft dough — do not overmix.",
+  "Fold in the chopped chocolates.",
+  "Portion with a 3-tablespoon scoop. Freeze one tray 15 minutes (or fridge 25).",
+  "Bake the chilled tray 10 minutes until puffed and just set in the center. Bang on the counter; bake 2–3 minutes more; bang again. Repeat until edges are golden and centers pale and slightly underbaked.",
+  "Cool fully on the pan for the gooey center."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#the-cookies">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#the-cookies">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!--
+  bolognese.html — content file for "Bolognese". Categorized as savory.
+  Loaded by /recipe-shell.html via #bolognese. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bolognese</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "bolognese",
+  "title": "Bolognese",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Marcella Hazan, with milk and white wine",
+  "kicker": "A 3-hour Sunday",
+  "tagline": "Three hours of milk-soaked, wine-deglazed laziness — the lowest simmer of your life.",
+  "totalTime": "~3.5 hours",
+  "yield": "Serves 4–6",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "simmer-tracker",
+    "salinity",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 6,
+      "min": 2,
+      "max": 12
+    },
+    "simmer-tracker": {
+      "hours": 3,
+      "stirEvery": 30,
+      "tips": [
+        "Just an occasional bubble breaking the surface.",
+        "Sauce is reducing — fat will start to separate.",
+        "Almost there — taste and adjust salt.",
+        "Done — toss with pasta and the extra tablespoon of butter."
+      ]
+    },
+    "storage": {
+      "fridge": "4 days",
+      "freezer": "3 months",
+      "fridgeTip": "Tastes even better the next day.",
+      "freezerTip": "Portion into 1-cup containers; thaw in the fridge."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><g stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round"><path d="M72 60 Q78 70, 88 64"/><path d="M94 60 Q100 70, 110 64"/><path d="M116 60 Q122 70, 132 64"/><path d="M138 60 Q144 70, 154 64"/><path d="M160 60 Q166 70, 176 64"/></g><circle cx="120" cy="68" r="3" fill="#FBF5E8" opacity="0.7"/><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 tablespoon vegetable oil",
+  "3 tablespoons butter",
+  "1/2 cup chopped onion",
+  "2/3 cup chopped celery",
+  "2/3 cup chopped carrot",
+  "1/2 lb ground beef chuck",
+  "1/2 lb ground pork",
+  "Salt",
+  "Freshly ground black pepper",
+  "1 cup whole milk",
+  "1 teaspoon nutmeg",
+  "1 cup dry white wine",
+  "1 cup canned imported Italian tomatoes, cut up with their juice",
+  "1 lb pasta",
+  "1 tablespoon butter for tossing",
+  "Freshly grated Parmigiano-Reggiano"
+];
+
+  const STEPS_SIMPLE = [
+  "Heat oil, butter, and chopped onion in a heavy pot over medium until translucent.",
+  "Add celery and carrot; cook 2 minutes, stirring to coat in fat.",
+  "Add beef, pork, a large pinch of salt, and pepper. Crumble with a fork; cook until no red remains.",
+  "Add the milk; simmer gently, stirring, until completely cooked away.",
+  "Stir in nutmeg.",
+  "Add wine; simmer until evaporated. Add tomatoes; stir thoroughly.",
+  "When tomatoes bubble, drop heat to the laziest of simmers — just an occasional bubble. Cook uncovered 3+ hours, stirring now and then.",
+  "Toss with cooked, drained pasta and the extra tablespoon of butter. Serve with grated Parmigiano on the side."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#bolognese">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#bolognese">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

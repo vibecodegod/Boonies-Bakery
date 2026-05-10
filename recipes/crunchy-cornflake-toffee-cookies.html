@@ -1,0 +1,136 @@
+<!--
+  crunchy-cornflake-toffee-cookies.html — content file for "Crunchy Cornflake Toffee Cookies". Categorized as sweet.
+  Loaded by /recipe-shell.html via #crunchy-cornflake-toffee-cookies. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crunchy Cornflake Toffee Cookies</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "crunchy-cornflake-toffee-cookies",
+  "title": "Crunchy Cornflake Toffee Cookies",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "Vanilla bourbon toffee + cornflake crunch baked into a brown-butter dough",
+  "kicker": "Three-component cookie magic",
+  "tagline": "Cornflake crunch + bourbon toffee shards in a brown-butter base — three textures, one cookie.",
+  "totalTime": "~3 hours + overnight chill",
+  "yield": "~12 cookies",
+  "difficulty": "Project bake",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "brown-butter",
+    "pan-bang",
+    "caramel",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cookies",
+      "default": 12,
+      "min": 4,
+      "max": 48,
+      "step": 2
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "1 hr",
+          "sec": 3600
+        },
+        {
+          "label": "8 hr",
+          "sec": 28800
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "5 days",
+      "freezer": "3 months",
+      "fridgeTip": "Sealed in a tin once fully cool.",
+      "freezerTip": "Freeze the dough balls or baked cookies — both work."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Cookie"><ellipse cx="120" cy="124" rx="80" ry="5" fill="rgba(74,58,42,0.12)"/><circle cx="120" cy="74" r="48" fill="#F4DC9A" stroke="#7E4A2E" stroke-width="3"/><circle cx="120" cy="74" r="44" fill="none" stroke="#7E4A2E" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/><circle cx="92" cy="62" r="6" fill="#7E4A2E"/><circle cx="120" cy="68" r="7" fill="#C28867"/><circle cx="148" cy="60" r="6" fill="#4A3A2A"/><circle cx="106" cy="84" r="5" fill="#C28867"/><circle cx="138" cy="86" r="6" fill="#7E4A2E"/><circle cx="160" cy="76" r="5" fill="#4A3A2A"/><circle cx="80" cy="80" r="5" fill="#C28867"/><rect x="92" y="44" width="6" height="3" rx="1" fill="#F4DC9A" stroke="#8E6A22" stroke-width="0.8"/><rect x="138" y="42" width="6" height="3" rx="1" fill="#F4DC9A" stroke="#8E6A22" stroke-width="0.8"/><rect x="118" y="98" width="6" height="3" rx="1" fill="#F4DC9A" stroke="#8E6A22" stroke-width="0.8"/><path d="M44 36 Q48 28, 54 32" stroke="#F4DC9A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M192 30 Q196 22, 202 26" stroke="#E5BFBF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "Vanilla Bourbon Toffee:",
+  "1/8 cup butter",
+  "1/4 cup light brown sugar",
+  "1/4 teaspoon salt",
+  "1/4 teaspoon vanilla",
+  "1/2 teaspoon bourbon",
+  "Cornflake Crunch:",
+  "2 cups cornflake cereal, roughly crushed",
+  "2 1/2 tablespoons milk powder",
+  "1 tablespoon white sugar",
+  "1/2 teaspoon salt",
+  "1/4 cup butter, melted",
+  "Cookies:",
+  "3/4 cup brown butter",
+  "1 cup dark brown sugar, packed",
+  "1/4 cup granulated sugar",
+  "1 egg + 1 egg yolk, room temp",
+  "1 tablespoon vanilla extract",
+  "1 cup all-purpose flour",
+  "3/4 cup bread flour",
+  "3/4 teaspoon baking soda",
+  "1/4 teaspoon baking powder",
+  "1 teaspoon sea salt",
+  "2 cups cornflake crunch (reserve some for topping)",
+  "1/4 cup chopped toffee pieces",
+  "Edible gold glitter (optional)"
+];
+
+  const STEPS_SIMPLE = [
+  "Toffee: Line a pan with parchment. Melt butter in a small pot, add brown sugar, salt, vanilla, and bourbon. Whisk vigorously until combined, then keep cooking and stirring constantly. Pull off heat at 295–305°F. Pour onto the parchment, let it harden, then chop into small pieces.",
+  "Cornflake crunch: Preheat oven to 275°F. Toss cornflakes, milk powder, white sugar, and salt; pour in melted butter and toss to coat. Spread on a baking sheet and bake about 20 minutes until golden. Cool, break up clusters.",
+  "Brown the butter for the dough; let it cool. Combine with both sugars and beat until combined. Mix in the egg, yolk, and vanilla.",
+  "Whisk together flours, baking soda, baking powder, and salt. Fold into wet ingredients just until combined. Fold in cornflake crunch and chopped toffee.",
+  "Scoop into 4-tablespoon balls; chill overnight (minimum 8 hours).",
+  "Preheat to 350°F. Line a sheet pan with parchment. Bake 5 cookies at a time for ~9–10 minutes until edges are golden. Smack the pan against the counter for ripples."
+];
+
+  const NOTES = "First dessert after our anniversary — the toffee took three tries before it set right. Came out hard but flavorful; a great recipe to learn techniques on.";
+window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    NOTES: NOTES,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#crunchy-cornflake-toffee-cookies">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#crunchy-cornflake-toffee-cookies">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

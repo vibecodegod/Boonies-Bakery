@@ -1,0 +1,139 @@
+<!--
+  buffalo-wings.html — content file for "Buffalo Wings". Categorized as savory.
+  Loaded by /recipe-shell.html via #buffalo-wings. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buffalo Wings</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "buffalo-wings",
+  "title": "Buffalo Wings",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Air-dried, double-baked, dredged in honey-cayenne butter",
+  "kicker": "Crispy with no fryer",
+  "tagline": "Air-dried, twice-baked, slicked in cayenne-honey butter — fryer-free, sauce-forward.",
+  "totalTime": "~2.5 hours including air-dry",
+  "yield": "~30 wings",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "air-dry",
+    "doneness",
+    "temp-probe",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "wings",
+      "default": 24,
+      "min": 8,
+      "max": 60,
+      "step": 4
+    },
+    "air-dry": {
+      "minutes": 60
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "doneness": {
+      "default": "well",
+      "levels": [
+        {
+          "id": "just-cooked",
+          "label": "Just cooked",
+          "detail": "Crisp skin, juicy. 165°F."
+        },
+        {
+          "id": "extra-crisp",
+          "label": "Extra crisp",
+          "detail": "Bake an extra 10 min for shatteringly crisp skin."
+        },
+        {
+          "id": "well",
+          "label": "Game-day",
+          "detail": "Long bake = crackly tips, no soft spots."
+        }
+      ]
+    },
+    "spice-level": {
+      "default": 3
+    },
+    "storage": {
+      "fridge": "3 days",
+      "freezer": "1 month",
+      "fridgeTip": "Reheat at 400°F — never the microwave.",
+      "freezerTip": "Freeze unsauced — sauce after reheating."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Wings"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><ellipse cx="120" cy="86" rx="100" ry="30" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3"/><ellipse cx="120" cy="86" rx="84" ry="22" fill="#F5EBDC" stroke="#7E4A2E" stroke-width="1.5"/><path d="M50 66 Q40 54, 48 44 Q58 48, 62 60 Q66 72, 58 76 Q48 74, 50 66 Z" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="52" cy="62" rx="6" ry="3" fill="#9C5E5E" opacity="0.8"/><path d="M78 74 Q68 62, 76 52 Q86 56, 90 68 Q94 80, 86 84 Q76 82, 78 74 Z" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="80" cy="70" rx="6" ry="3" fill="#9C5E5E" opacity="0.8"/><path d="M106 66 Q96 54, 104 44 Q114 48, 118 60 Q122 72, 114 76 Q104 74, 106 66 Z" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="108" cy="62" rx="6" ry="3" fill="#9C5E5E" opacity="0.8"/><path d="M134 74 Q124 62, 132 52 Q142 56, 146 68 Q150 80, 142 84 Q132 82, 134 74 Z" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="136" cy="70" rx="6" ry="3" fill="#9C5E5E" opacity="0.8"/><path d="M162 66 Q152 54, 160 44 Q170 48, 174 60 Q178 72, 170 76 Q160 74, 162 66 Z" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="164" cy="62" rx="6" ry="3" fill="#9C5E5E" opacity="0.8"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "Chicken Wings:",
+  "2 lbs chicken wings",
+  "1 tablespoon baking powder",
+  "Olive oil",
+  "Salt",
+  "Pepper",
+  "Paprika",
+  "Smoked paprika",
+  "Garlic powder",
+  "Onion powder",
+  "Chili powder",
+  "Cajun seasoning (optional)",
+  "Sauce:",
+  "1/2 cup cayenne pepper hot sauce (Frank's RedHot)",
+  "4 tablespoons unsalted butter, melted",
+  "3 tablespoons honey",
+  "1/2 teaspoon garlic powder",
+  "1/2 teaspoon paprika"
+];
+
+  const STEPS_SIMPLE = [
+  "Pat the wings dry; lay on a plate uncovered in the fridge for at least 1 hour.",
+  "Toss in a bowl with olive oil, baking powder, and seasonings.",
+  "Set a wire rack on a foil-lined sheet. Lay wings in a single layer for max airflow.",
+  "Bake at 250°F for 30 minutes.",
+  "Increase to 425°F and bake another 40–50 minutes, flipping halfway. Want golden brown and very crispy.",
+  "Melt butter, garlic powder, and paprika together. Stir in hot sauce and honey; season to taste.",
+  "Toss wings in sauce; serve with ranch."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#buffalo-wings">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#buffalo-wings">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

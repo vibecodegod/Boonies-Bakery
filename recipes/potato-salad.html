@@ -1,0 +1,115 @@
+<!--
+  potato-salad.html — content file for "Potato Salad". Categorized as savory.
+  Loaded by /recipe-shell.html via #potato-salad. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Potato Salad</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "potato-salad",
+  "title": "Potato Salad",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Vinegar-dressed warm potatoes, then mayo and herbs",
+  "kicker": "Cookout staple",
+  "tagline": "Warm potatoes hit a vinegar bath first — that's the secret to a salad that has a spine.",
+  "totalTime": "~1 hour + chill",
+  "yield": "Serves 6",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "chill",
+    "salinity",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 6,
+      "min": 2,
+      "max": 16
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "1 hr",
+          "sec": 3600
+        },
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "Not recommended",
+      "fridgeTip": "Stir again before serving.",
+      "freezerTip": "Mayo separates on thaw — eat fresh."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#94B5C0" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><g fill="#F4DC9A" stroke="#8E6A22" stroke-width="0.8"><circle cx="80" cy="68" r="4"/><circle cx="100" cy="72" r="4"/><circle cx="120" cy="68" r="4"/><circle cx="140" cy="72" r="4"/><circle cx="160" cy="68" r="4"/></g><path d="M88 64 Q98 58, 108 62" stroke="#94B388" stroke-width="1.5" fill="none"/><path d="M148 62 Q158 56, 168 60" stroke="#94B388" stroke-width="1.5" fill="none"/><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "2.5 lbs red potatoes, diced",
+  "2 tablespoons white wine vinegar",
+  "1/2 teaspoon salt",
+  "1/2 teaspoon pepper",
+  "1/2 cup mayonnaise",
+  "1/2 cup sour cream",
+  "3–4 hard-boiled eggs, diced",
+  "1/2 cup celery, diced",
+  "3 green onions, thinly sliced",
+  "1/4 cup dill"
+];
+
+  const STEPS_SIMPLE = [
+  "Bring a large pot of water to a boil. Salt generously, add the potatoes.",
+  "Boil 15–20 minutes until fork tender. Drain.",
+  "In a large bowl, whisk vinegar, salt, and pepper with a touch of sugar.",
+  "Add the warm potatoes; gently fold to combine.",
+  "Whisk together mayo and sour cream; fold gently into the potatoes.",
+  "Add eggs, celery, green onions, and dill; gently stir to combine.",
+  "Cover and refrigerate at least 1 hour, up to 6 hours."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#potato-salad">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#potato-salad">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

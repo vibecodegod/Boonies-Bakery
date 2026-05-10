@@ -1,0 +1,121 @@
+<!--
+  one-pan-chicken-coconut-corn.html — content file for "One-Pan Chicken Thighs with Coconut Creamed Corn". Categorized as savory.
+  Loaded by /recipe-shell.html via #one-pan-chicken-coconut-corn. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One-Pan Chicken Thighs with Coconut Creamed Corn</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "one-pan-chicken-coconut-corn",
+  "title": "One-Pan Chicken Thighs with Coconut Creamed Corn",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Crispy-skinned thighs in a fragrant coconut-corn pan sauce",
+  "kicker": "NYT Cooking, weeknight gold",
+  "tagline": "Crispy-skinned thighs in a coconut-corn pan sauce, ginger and serrano humming underneath.",
+  "totalTime": "~45 minutes",
+  "yield": "Serves 4",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "doneness",
+    "temp-probe",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "doneness": {
+      "default": "just-cooked",
+      "levels": [
+        {
+          "id": "just-cooked",
+          "label": "Just cooked",
+          "detail": "165°F at the bone — juicy."
+        },
+        {
+          "id": "extra-crisp",
+          "label": "Extra-crispy skin",
+          "detail": "Cook longer skin-side down for shattering crispness."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "spice-level": {
+      "default": 2
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "2 months",
+      "fridgeTip": "Skin loses crispness — re-crisp in a hot pan.",
+      "freezerTip": "Freeze meat + sauce together."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#F4DC9A" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><rect x="86" y="60" width="68" height="14" rx="3" fill="#C28867" stroke="#7E4A2E" stroke-width="1.4"/><g fill="#E8C56A"><circle cx="78" cy="80" r="1.6"/><circle cx="90" cy="80" r="1.6"/><circle cx="102" cy="80" r="1.6"/><circle cx="114" cy="80" r="1.6"/><circle cx="126" cy="80" r="1.6"/><circle cx="138" cy="80" r="1.6"/><circle cx="150" cy="80" r="1.6"/><circle cx="162" cy="80" r="1.6"/></g><path d="M170 56 Q176 50, 182 56" stroke="#94B388" stroke-width="2" fill="none"/><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "2 lbs bone-in, skin-on chicken thighs (4–6 pieces)",
+  "Kosher salt and black pepper",
+  "1 tablespoon extra-virgin olive oil",
+  "5 cups fresh or frozen corn kernels (from ~7 ears)",
+  "3 scallions, thinly sliced (white and green parts separated)",
+  "1 (2-inch) piece fresh ginger, finely grated",
+  "3 garlic cloves, minced",
+  "1 serrano chile or chipotle in adobo, finely chopped (or 1/2 teaspoon red pepper flakes)",
+  "1 (15 oz) can full-fat coconut milk",
+  "1 lime, cut into wedges"
+];
+
+  const STEPS_SIMPLE = [
+  "Pat chicken dry; season generously with salt and pepper.",
+  "Drizzle olive oil into a large 12-inch skillet. Lay thighs skin-side down; turn heat to medium.",
+  "Cook undisturbed ~15 minutes until the skin is deep golden and releases easily. Transfer skin-side up to a plate.",
+  "Increase heat to high; add corn, scallion whites, ginger, garlic, and serrano. Season with salt and pepper. Cook 2–3 minutes until corn starts to brown.",
+  "Reduce to medium; add coconut milk; scrape any fond from the pan; season again. Return chicken skin-side up to the corn.",
+  "Simmer 7–10 minutes until coconut milk thickens and chicken is cooked through.",
+  "Squeeze lime over and finish with reserved scallion greens."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#one-pan-chicken-coconut-corn">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#one-pan-chicken-coconut-corn">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

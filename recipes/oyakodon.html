@@ -1,0 +1,122 @@
+<!--
+  oyakodon.html — content file for "Oyakodon". Categorized as savory.
+  Loaded by /recipe-shell.html via #oyakodon. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Oyakodon</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "oyakodon",
+  "title": "Oyakodon",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Chicken and egg over rice in a sweet-savory dashi",
+  "kicker": "Mother and child bowl",
+  "tagline": "Mother and child, simmered together in dashi — rice, chicken, marbled egg.",
+  "totalTime": "~30 minutes",
+  "yield": "Serves 2",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "doneness",
+    "temp-probe",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "bowls",
+      "default": 2,
+      "min": 1,
+      "max": 4
+    },
+    "doneness": {
+      "default": "just-cooked",
+      "levels": [
+        {
+          "id": "soft",
+          "label": "Eggs runny",
+          "detail": "Pull while whites are barely set — yolks run."
+        },
+        {
+          "id": "just-cooked",
+          "label": "Just-set",
+          "detail": "Whites set, yolks creamy. The classic."
+        },
+        {
+          "id": "firm",
+          "label": "Fully set",
+          "detail": "Eggs cooked through, no runniness."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "storage": {
+      "fridge": "2 days",
+      "freezer": "Not recommended",
+      "fridgeTip": "Eggs lose their texture fast — eat fresh.",
+      "freezerTip": "Don't bother."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#F4DC9A" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><g><path d="M80 64 Q88 58, 96 64 Q104 60, 112 66" stroke="#FBF5E8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M124 62 Q132 56, 140 62 Q148 58, 156 64" stroke="#FBF5E8" stroke-width="3" fill="none" stroke-linecap="round"/></g><g fill="#94B388"><rect x="87" y="80" width="2" height="6"/><rect x="107" y="80" width="2" height="6"/><rect x="127" y="80" width="2" height="6"/><rect x="147" y="80" width="2" height="6"/></g><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "4 boneless skinless chicken thighs",
+  "6 tablespoons soy sauce",
+  "6 tablespoons mirin",
+  "1 cup dashi broth",
+  "4 tablespoons sugar",
+  "4 tablespoons sake",
+  "1 onion",
+  "4 eggs",
+  "Scallions"
+];
+
+  const STEPS_SIMPLE = [
+  "Cube chicken into bite-size pieces; lay on a tray and sprinkle with 2 tablespoons sake. Rest 5–10 minutes.",
+  "Pour 1/2 cup dashi into a shallow pan; add soy, mirin, and sugar.",
+  "Add onions; simmer 1 minute.",
+  "Add chicken in a single layer; cook uncovered ~5 minutes, flipping halfway, until cooked through. Sauce should be slightly reduced.",
+  "Beat the eggs lightly with chopsticks (don't fully combine — you want a marbled effect). Optional: discard one white for a more golden look.",
+  "Add 2/3 of the egg first; once it just starts to set, add the remaining 1/3. Cover briefly to help the whites set.",
+  "When eggs are almost set but still soft, slide off the heat and tip over rice.",
+  "Garnish with scallions."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#oyakodon">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#oyakodon">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

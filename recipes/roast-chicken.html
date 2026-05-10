@@ -1,0 +1,129 @@
+<!--
+  roast-chicken.html — content file for "Roast Chicken". Categorized as savory.
+  Loaded by /recipe-shell.html via #roast-chicken. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roast Chicken</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "roast-chicken",
+  "title": "Roast Chicken",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Salt-cured 24 hours, stuffed with thyme, lemon, and garlic",
+  "kicker": "Sunday-night ritual",
+  "tagline": "Salt-cured 24 hours, stuffed with thyme and lemon — the Sunday-night ritual.",
+  "totalTime": "~24 hours total",
+  "yield": "Serves 4",
+  "difficulty": "Medium",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "marinade",
+    "doneness",
+    "temp-probe",
+    "bake-color",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "servings",
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "marinade": {
+      "protein": "salt-cure",
+      "start": 24
+    },
+    "doneness": {
+      "default": "just-cooked",
+      "levels": [
+        {
+          "id": "just-cooked",
+          "label": "Juices run clear",
+          "detail": "165°F in the thigh, breast at 155°F (carries to 160°F)."
+        },
+        {
+          "id": "safe-only",
+          "label": "USDA-safe",
+          "detail": "165°F throughout — slightly drier breast."
+        }
+      ]
+    },
+    "temp-probe": {
+      "protein": "poultry"
+    },
+    "storage": {
+      "fridge": "3–4 days",
+      "freezer": "4 months",
+      "fridgeTip": "Pull meat off the bones for easier reheat.",
+      "freezerTip": "Freeze pulled meat + bones for stock."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Roast bird"><ellipse cx="120" cy="124" rx="100" ry="6" fill="rgba(74,58,42,0.12)"/><rect x="20" y="86" width="200" height="32" rx="6" fill="#94B5C0" stroke="#7E4A2E" stroke-width="3"/><path d="M52 92 Q60 50, 120 42 Q180 50, 188 92 Z" fill="#C28867" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="64" rx="38" ry="14" fill="#7E4A2E" opacity="0.45"/><path d="M84 86 L72 100 M156 86 L168 100" stroke="#7E4A2E" stroke-width="6" stroke-linecap="round"/><path d="M70 100 Q72 96, 78 96 L82 96" stroke="#FBF5E8" stroke-width="3" stroke-linecap="round"/><path d="M170 100 Q168 96, 162 96 L158 96" stroke="#FBF5E8" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="40" r="3" fill="#94B388"/><circle cx="178" cy="40" r="3" fill="#94B388"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 whole (5–6 lb) roasting chicken",
+  "Kosher salt",
+  "Freshly ground black pepper",
+  "1 large bunch fresh thyme",
+  "1 lemon, halved",
+  "1 head garlic, cut in half crosswise",
+  "2 tablespoons butter, melted",
+  "1 yellow onion, thickly sliced",
+  "1 cup chicken stock",
+  "2 tablespoons all-purpose flour"
+];
+
+  const STEPS_SIMPLE = [
+  "Heat oven to 425°F.",
+  "Remove giblets, rinse the chicken inside and out, pat dry, trim excess fat.",
+  "Salt heavily and refrigerate uncovered 24 hours.",
+  "Rinse off the salt and place in a roasting pan just large enough to hold it.",
+  "Salt and pepper inside the cavity. Stuff with thyme, both lemon halves, and the garlic. Brush the outside with butter; salt and pepper.",
+  "Tie the legs with kitchen string; tuck the wing tips under. Scatter onion slices around the bird.",
+  "Roast 1 hour until the juices run clear when you cut between leg and thigh.",
+  "Transfer to a platter and tent with foil.",
+  "Pour off most of the fat from the roasting pan, reserving 2 tablespoons.",
+  "Add the stock; simmer 5 minutes over high, scraping the bottom.",
+  "Whisk reserved fat with flour; whisk into the pan; boil a few minutes; strain into a saucepan; season."
+];
+
+  const NOTES = "A whole-chicken project. The dry brine plus tucked aromatics is the move; just don't double the salt.";
+window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    NOTES: NOTES,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#roast-chicken">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#roast-chicken">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!--
+  gochujang-jjigae.html — content file for "Gochujang Jjigae". Categorized as savory.
+  Loaded by /recipe-shell.html via #gochujang-jjigae. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gochujang Jjigae</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "gochujang-jjigae",
+  "title": "Gochujang Jjigae",
+  "category": "savory",
+  "simpleMode": true,
+  "subtitle": "Spicy stew with tofu, mushrooms, and zucchini",
+  "kicker": "Weeknight comfort",
+  "tagline": "A spicy, brick-red stew with tofu, mushrooms, and zucchini — weeknight, big flavor.",
+  "totalTime": "~30 minutes",
+  "yield": "Serves 2",
+  "difficulty": "Easy",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "simmer-tracker",
+    "spice-level",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "bowls",
+      "default": 2,
+      "min": 1,
+      "max": 6
+    },
+    "simmer-tracker": {
+      "hours": 0.25,
+      "stirEvery": 5,
+      "tips": [
+        "Veggies still firm — let them go.",
+        "Almost there — top with scallions."
+      ]
+    },
+    "spice-level": {
+      "default": 3
+    },
+    "storage": {
+      "fridge": "3 days",
+      "freezer": "2 months",
+      "fridgeTip": "Tofu firms up — that's normal.",
+      "freezerTip": "Freeze the broth without tofu; add tofu fresh."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Bowl"><ellipse cx="120" cy="124" rx="86" ry="5" fill="rgba(74,58,42,0.12)"/><path d="M40 70 Q40 116, 120 116 Q200 116, 200 70 Z" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="70" rx="80" ry="12" fill="#9C5E5E" stroke="#7E4A2E" stroke-width="2.5"/><ellipse cx="120" cy="68" rx="64" ry="6" fill="#FBF5E8" opacity="0.18"/><rect x="98" y="64" width="44" height="10" rx="1" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="1.2"/><g fill="#94B388" stroke="#4F6F4A" stroke-width="0.8"><circle cx="78" cy="78" r="3"/><circle cx="100" cy="82" r="3"/><circle cx="120" cy="78" r="3"/><circle cx="140" cy="82" r="3"/><circle cx="162" cy="78" r="3"/></g><path d="M76 32 Q78 22, 84 26" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M158 30 Q162 20, 168 24" stroke="#94B5C0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1/2 medium yellow onion, diced",
+  "5 cloves garlic, minced",
+  "1 package firm tofu",
+  "2 cups water",
+  "2 tablespoons gochujang",
+  "1 tablespoon doenjang",
+  "1 tablespoon miso paste",
+  "1 medium zucchini, diced",
+  "1 container enoki and shiitake mushrooms",
+  "Sesame oil",
+  "Gochugaru",
+  "Soy sauce"
+];
+
+  const STEPS_SIMPLE = [
+  "Heat a tablespoon of oil in a soup pot. Sauté onion 3–4 minutes until translucent, stirring frequently.",
+  "Add garlic; sauté 1–2 minutes until fragrant.",
+  "Pour in water; bring to a boil. Stir in gochujang and doenjang until dissolved.",
+  "Add zucchini; simmer 4–5 minutes until tender.",
+  "Add mushrooms and tofu; simmer 1–2 more minutes. Taste and adjust pastes.",
+  "Top with chopped scallions; serve."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#gochujang-jjigae">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#gochujang-jjigae">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>

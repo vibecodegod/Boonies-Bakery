@@ -1,0 +1,113 @@
+<!--
+  chewy-caramel.html — content file for "Chewy Caramel". Categorized as sweet.
+  Loaded by /recipe-shell.html via #chewy-caramel. Simple-mode baseline; can be
+  upgraded to the rich layout (scaler/rise/etc.) by replacing simpleMode
+  with the full data shape used by alex-challah.html.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chewy Caramel</title>
+
+<script type="application/json" id="recipe-meta">
+{
+  "id": "chewy-caramel",
+  "title": "Chewy Caramel",
+  "category": "sweet",
+  "simpleMode": true,
+  "subtitle": "For pies, dipping, or eating off a spoon",
+  "kicker": "Watch the color, not the clock",
+  "tagline": "Watch the color, not the clock — this caramel rewards patience with a deep amber gloss.",
+  "totalTime": "~30 minutes + cool",
+  "yield": "About 2 cups",
+  "difficulty": "Technical",
+  "awards": [],
+  "modules": [
+    "servings-scaler",
+    "caramel",
+    "brown-butter",
+    "chill",
+    "storage"
+  ],
+  "moduleConfig": {
+    "servings-scaler": {
+      "unit": "cups",
+      "default": 2,
+      "min": 1,
+      "max": 8
+    },
+    "chill": {
+      "presets": [
+        {
+          "label": "1 hr",
+          "sec": 3600
+        },
+        {
+          "label": "4 hr",
+          "sec": 14400
+        },
+        {
+          "label": "Overnight",
+          "sec": 43200
+        }
+      ]
+    },
+    "storage": {
+      "fridge": "2 weeks",
+      "freezer": "3 months",
+      "fridgeTip": "Airtight container — reheat in 20-second microwave bursts.",
+      "freezerTip": "Stays pourable when re-warmed gently."
+    }
+  }
+}
+</script>
+
+<script id="recipe-data">
+// Wrapped in an IIFE so top-level const/let don't collide with the shell's
+// own top-level bindings (both share the realm's script-scoped namespace).
+(() => {
+  const SVG_LOCAL = {};
+  // Per-recipe bespoke illustration. Falls back to a generic if no hero defined.
+  SVG_LOCAL.heroIllo = (size = 240) => `<div style="width:${size}px;max-width:100%;"><svg viewBox="0 0 240 140" role="img" aria-label="Caramel"><ellipse cx="120" cy="124" rx="60" ry="4" fill="rgba(74,58,42,0.12)"/><rect x="70" y="40" width="100" height="80" rx="6" fill="#FBF5E8" stroke="#7E4A2E" stroke-width="3"/><rect x="74" y="60" width="92" height="56" fill="#C28867" opacity="0.92"/><path d="M120 22 Q126 32, 134 28 Q138 36, 144 38 L144 50 Q132 56, 120 50 Q108 56, 96 50 L96 38 Q102 36, 106 28 Q114 32, 120 22 Z" fill="#C28867" stroke="#7E4A2E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="120" cy="22" rx="6" ry="3" fill="#C28867" stroke="#7E4A2E" stroke-width="1.5"/><ellipse cx="120" cy="56" rx="44" ry="3" fill="#FBF5E8" opacity="0.4"/></svg></div>`;
+
+  const INGREDIENTS_SIMPLE = [
+  "1 cup white sugar",
+  "1/3 cup heavy cream",
+  "6 tablespoons unsalted butter",
+  "1/4 cup water",
+  "2 tablespoons corn syrup",
+  "2 teaspoons kosher salt",
+  "2 teaspoons vanilla extract"
+];
+
+  const STEPS_SIMPLE = [
+  "Measure cream and butter (cut into rough tablespoons) and chill again. Measure salt and vanilla into small vessels. Keep a whisk close.",
+  "In a medium saucepan, combine water, sugar, and corn syrup. Stir with a heat-proof spatula until hydrated. Heat over medium.",
+  "Stir until sugar dissolves, then only swirl the pan to prevent crystallization. Brush down the sides with a wet pastry brush.",
+  "Cook patiently — stays clear forever, then turns golden suddenly. Watch closely.",
+  "Once golden, swirl often so it doesn't darken in spots. Cook to a deep amber; pull off heat at the first wisps of smoke.",
+  "Off heat, whisk in butter one tablespoon at a time. Slowly stream in cream, whisking quickly. Add vanilla, then salt; whisk.",
+  "Pour into a heat-safe container and cool to room temp, then chill. Reheat in 20-second microwave bursts to pour."
+];
+
+  window.__RECIPE__ = {
+    simpleMode: true,
+    INGREDIENTS_SIMPLE: INGREDIENTS_SIMPLE,
+    STEPS_SIMPLE: STEPS_SIMPLE,
+    SVG_LOCAL: SVG_LOCAL
+  };
+})();
+</script>
+
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #FBF5E8; color: #4A3A2A; }
+  .standalone-banner { max-width: 540px; margin: 24px auto; padding: 16px 20px; background: #FCF3D9; border: 2.5px dashed #8E6A22; border-radius: 18px; text-align: center; font-size: 1rem; line-height: 1.5; }
+  .standalone-banner a { color: #7E4A2E; font-weight: 700; }
+</style>
+</head>
+<body>
+<noscript>This recipe needs JavaScript. Open it through <a href="../recipe-shell.html#chewy-caramel">the shell</a>.</noscript>
+<p class="standalone-banner">This is a recipe data file. <a href="../recipe-shell.html#chewy-caramel">Open it in the shell</a> to view it interactively.</p>
+</body>
+</html>
