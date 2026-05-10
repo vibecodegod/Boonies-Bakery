@@ -1,5 +1,5 @@
 <!--
-  recipe-shell.html — reusable application chrome for Isabella's Kitchen.
+  recipe-shell.html — reusable application chrome for Boonie's Bakery.
   Open over HTTP for content loading to work (file:// blocks fetch).
   Loads /recipes/<id>.html via the URL hash, e.g. recipe-shell.html#alex-challah.
 -->
@@ -8,7 +8,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isabella's Kitchen</title>
+<title>Boonie's Bakery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -682,6 +682,9 @@ li.braid-section-slot { list-style: none; margin: 0; padding: 0; }
 .simple-steps .step-ing-icon { width: 18px; height: 18px; display: inline-flex; flex-shrink: 0; }
 .simple-steps .step-ing-icon svg { width: 100%; height: 100%; }
 .simple-steps .step-ing-name { font-weight: 600; color: var(--terra-deep); }
+.simple-steps .step-ing-swapped { background: #FBEEEE; border-color: rgba(156, 94, 94, 0.45); }
+.simple-steps .step-ing-swapped .step-ing-name { color: var(--rose-deep); }
+.simple-steps .step-ing-was { font-size: 0.78rem; color: var(--ink-soft); font-style: italic; opacity: 0.85; }
 .simple-steps .time-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; background: var(--cream); border: 1.5px solid var(--butter-deep); color: var(--terra-deep); border-radius: 999px; font-family: 'Caveat', cursive; font-size: 1.05rem; font-weight: 700; vertical-align: 1px; line-height: 1.3; }
 .simple-steps .time-chip::before { content: '⏱'; font-size: 0.9em; }
 @media (max-width: 540px) {
@@ -859,6 +862,13 @@ body.theme-drink {
   .recipe-dropdown-btn .current-title { max-width: 160px; }
   .recipe-dropdown { width: calc(100vw - 24px); }
   .topnav-progress .of-text { display: none; }
+  .topnav { gap: 6px; padding: 8px 10px; flex-wrap: nowrap; }
+  .topnav-center { gap: 5px; flex-wrap: nowrap; }
+  .topnav-brand .brand-mascot { width: 28px; height: 28px; }
+  .recipe-dropdown-btn { padding: 5px 9px; font-size: 0.78rem; gap: 4px; }
+  .recipe-dropdown-btn .cat-chip-icon { width: 18px; height: 18px; }
+  .recipe-dropdown-btn .cat-count { font-size: 0.95rem; margin-left: 0; }
+  .recipe-dropdown-btn .dropdown-caret { font-size: 0.75rem; }
   .step-card { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 14px; }
   .step-num { width: 48px; height: 48px; font-size: 1.55rem; }
   .step-num .mascot-mini { width: 26px; height: 26px; bottom: -6px; right: -8px; }
@@ -950,9 +960,9 @@ button:focus-visible, .topping-card:focus-visible, .braid-card:focus-visible { o
 <!-- Top navbar -->
 <nav class="topnav" role="navigation" aria-label="Recipe navigation">
   <div class="topnav-brand">
-    <a href="#" id="brandLink" aria-label="Isabella's Kitchen — return to home">
+    <a href="#" id="brandLink" aria-label="Boonie's Bakery — return to home">
       <span class="brand-mascot" id="brandMascot" aria-hidden="true"></span>
-      <span class="brand-wordmark">Isabella's Kitchen</span>
+      <span class="brand-wordmark">Boonie's Bakery</span>
     </a>
   </div>
   <div class="topnav-center">
@@ -2931,43 +2941,58 @@ function renderSimpleIngredients(items) {
             </div>
           </div>`;
       }
+      const activeSwap = kb ? simpleState.swaps[kb.name] : null;
       let swapHTML = '';
       if (kb && kb.swaps && kb.swaps.length) {
+        const revertItem = activeSwap
+          ? `<button class="swap-item swap-revert" type="button" data-kb="${kb.name}" data-action="revert">
+               <div class="swap-item-body">
+                 <div class="swap-name">↩ Revert to ${kb.name}</div>
+                 <div class="swap-note">Use the original ingredient again.</div>
+               </div>
+             </button>`
+          : '';
         swapHTML = `
           <div class="swap-panel" id="${id}-swap">
-            <div class="swap-panel-hint">Other things that work in place of ${kb.name}:</div>
-            ${kb.swaps.map(s => `
-              <div class="swap-item">
+            <div class="swap-panel-hint">Tap a swap to apply it across the recipe ↓</div>
+            ${revertItem}
+            ${kb.swaps.map((s, idx) => `
+              <button class="swap-item ${activeSwap && activeSwap.name === s.name ? 'active' : ''}" type="button" data-kb="${kb.name}" data-swap-idx="${idx}">
                 <div class="swap-item-body">
-                  <div class="swap-name">${s.name}</div>
+                  <div class="swap-name">${s.name}${activeSwap && activeSwap.name === s.name ? ' <span class="swap-active-pill">In use</span>' : ''}</div>
                   <div class="swap-ratio">${s.ratio}</div>
                   <div class="swap-note">${s.note}</div>
                 </div>
-              </div>
+              </button>
             `).join('')}
           </div>`;
       }
       const iconSvg = (kb && kb.icon && SVG.ing[kb.icon]) ? SVG.ing[kb.icon] : '';
       const iconHTML = iconSvg
-        ? `<div class="ing-icon">${iconSvg}</div>`
+        ? `<div class="ing-icon ${activeSwap ? 'swapped' : ''}">${iconSvg}</div>`
         : `<div class="ing-icon" style="font-family:'Caveat',cursive;font-size:1.4rem;color:var(--terra-mid);">•</div>`;
       const actionsHTML = kb ? `
         <div class="ing-actions">
           ${grams ? `<button class="conversion-button" type="button" aria-expanded="false" aria-controls="${id}-conv">${SVG_BTN_CONVERT} Conversion</button>` : ''}
-          ${kb.swaps && kb.swaps.length ? `<button class="swap-button" type="button" aria-expanded="false" aria-controls="${id}-swap">${SVG_BTN_SWAP} Swap it!</button>` : ''}
+          ${kb.swaps && kb.swaps.length ? `<button class="swap-button ${activeSwap ? 'has-swap' : ''}" type="button" aria-expanded="${activeSwap ? 'true' : 'false'}" aria-controls="${id}-swap">${SVG_BTN_SWAP} ${activeSwap ? 'Change swap' : 'Swap it!'}</button>` : ''}
         </div>` : '';
+      const swappedTitle = activeSwap
+        ? `<span class="ing-title">${activeSwap.name}</span><span class="swap-badge">swapped</span>`
+        : `<span class="ing-title">${titleText}</span>`;
       li.innerHTML = `
         <div class="ing-head">
           ${iconHTML}
           <div class="ing-name-row">
-            <span class="ing-title">${titleText}</span>
+            ${swappedTitle}
             ${amtStr ? `<span class="ing-amount">${amtStr}</span>` : ''}
           </div>
         </div>
-        ${showDetail ? `<div class="ing-detail">${rawName}</div>` : ''}
+        ${activeSwap ? `<div class="swap-applied-note">⇄ Using <strong>${activeSwap.name}</strong> in place of ${kb.name}. <em>${activeSwap.ratio}</em></div>` : (showDetail ? `<div class="ing-detail">${rawName}</div>` : '')}
         ${actionsHTML}
         ${convertHTML}${swapHTML}
       `;
+      if (activeSwap) li.classList.add('has-active-swap');
+      else li.classList.remove('has-active-swap');
     } else {
       // Object form — { name, amount }
       const amt = it.amount ? `<span class="ing-amount">${it.amount}</span>` : '';
@@ -2975,7 +3000,7 @@ function renderSimpleIngredients(items) {
     }
     ul.appendChild(li);
   });
-  // Wire conversion / swap toggles. Same target as challah but simpler — no state mutation.
+  // Wire conversion / swap panel toggles.
   ul.querySelectorAll('.conversion-button, .swap-button').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('aria-controls');
@@ -2983,6 +3008,29 @@ function renderSimpleIngredients(items) {
       if (!panel) return;
       const open = panel.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  // Wire swap-item clicks: mutate simpleState and re-render.
+  ul.querySelectorAll('.swap-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const kbName = item.dataset.kb;
+      if (!kbName) return;
+      if (item.dataset.action === 'revert') {
+        delete simpleState.swaps[kbName];
+      } else {
+        const idx = parseInt(item.dataset.swapIdx, 10);
+        const kbEntry = ING_KB.find(k => k.name === kbName);
+        if (!kbEntry || !kbEntry.swaps[idx]) return;
+        const current = simpleState.swaps[kbName];
+        if (current && current.name === kbEntry.swaps[idx].name) {
+          // Tapping the active swap toggles it off.
+          delete simpleState.swaps[kbName];
+        } else {
+          simpleState.swaps[kbName] = kbEntry.swaps[idx];
+        }
+      }
+      rerenderSimple();
     });
   });
 }
@@ -3023,8 +3071,14 @@ function pickStepIcon(text) {
 
 const TIME_RE = /\b(\d+\+?(?:[\s\-–—to]+\d+\+?)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/gi;
 
-// Decorate raw step text with inline KB ingredient pills and timer chips.
-// One unified candidate-set pass avoids double-wrapping or overlap.
+// Live state for simple-mode interactivity (active swaps, etc).
+// Reset when loading a new recipe.
+const simpleState = {
+  swaps: Object.create(null),  // kb.name -> swap object (active substitution)
+};
+
+// Decorate raw step text with inline KB ingredient pills, timer chips, and
+// active-swap substitutions. Single candidate-set pass avoids overlap.
 function decorateStepText(text) {
   if (!text) return text;
   const candidates = [];
@@ -3054,7 +3108,13 @@ function decorateStepText(text) {
     out += text.slice(cursor, c.start);
     if (c.kind === 'ing') {
       const iconSvg = SVG.ing[c.kb.icon] || '';
-      out += `<span class="step-ing">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${c.str}</span></span>`;
+      const activeSwap = simpleState.swaps[c.kb.name];
+      if (activeSwap) {
+        // Show the swap inline, with the original struck-through next to it.
+        out += `<span class="step-ing step-ing-swapped" title="Swapped from ${c.str}">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${activeSwap.name}</span><span class="step-ing-was">(was ${c.str})</span></span>`;
+      } else {
+        out += `<span class="step-ing">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${c.str}</span></span>`;
+      }
     } else {
       out += `<span class="time-chip">${c.str}</span>`;
     }
@@ -3062,6 +3122,13 @@ function decorateStepText(text) {
   }
   out += text.slice(cursor);
   return out;
+}
+
+// Re-render simple-mode ingredients + steps after state changes.
+function rerenderSimple() {
+  if (!RECIPE || !RECIPE.simpleMode) return;
+  renderSimpleIngredients(RECIPE.INGREDIENTS_SIMPLE);
+  renderSimpleSteps(RECIPE.STEPS_SIMPLE);
 }
 
 function renderSimpleSteps(steps) {
@@ -3850,6 +3917,8 @@ async function loadRecipe(id) {
   document.head.appendChild(s);
   document.head.removeChild(s);
   RECIPE = window.__RECIPE__;
+  // Fresh recipe → fresh simple-mode state. Active swaps don't carry over.
+  for (const k of Object.keys(simpleState.swaps)) delete simpleState.swaps[k];
   if (!RECIPE) {
     showWelcome();
     errorState.hidden = false;
