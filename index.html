@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabella's Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EBDC;
+  --cream-deep: #EAD9BE;
+  --paper: #FBF5E8;
+  --rose-deep: #9C5E5E;
+  --butter: #F4DC9A;
+  --sage-deep: #4F6F4A;
+  --terra-deep: #7E4A2E;
+  --ink: #4A3A2A;
+  --ink-soft: #6F5A45;
+  --shadow: 0 3px 0 rgba(74, 58, 42, 0.10), 0 8px 18px rgba(74, 58, 42, 0.08);
+  --shadow-lift: 0 5px 0 rgba(74, 58, 42, 0.14), 0 14px 28px rgba(74, 58, 42, 0.12);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(212, 155, 155, 0.12) 0, transparent 22%),
+    radial-gradient(circle at 92% 28%, rgba(182, 205, 174, 0.14) 0, transparent 26%),
+    radial-gradient(circle at 18% 78%, rgba(244, 220, 154, 0.16) 0, transparent 24%),
+    radial-gradient(circle at 82% 88%, rgba(207, 193, 224, 0.14) 0, transparent 26%);
+  color: var(--ink);
+  font-family: 'Quicksand', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.35; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0.045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+header.hero { text-align: center; margin-bottom: 3rem; }
+.hero h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--terra-deep);
+  line-height: 1;
+}
+.hero .tag {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+.search {
+  display: block;
+  margin: 2rem auto 0;
+  width: min(420px, 100%);
+  padding: 0.75rem 1.1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px dashed rgba(126, 74, 46, 0.35);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search:focus { border-color: var(--terra-deep); border-style: solid; }
+.category {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: var(--rose-deep);
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px dashed rgba(156, 94, 94, 0.3);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.2rem 0.8rem;
+  background: var(--paper);
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--bounce), box-shadow 0.25s;
+  border: 2px solid transparent;
+}
+.card:hover {
+  transform: translateY(-4px) rotate(-0.8deg);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(126, 74, 46, 0.25);
+}
+.card .icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.6rem;
+}
+.card .icon svg { width: 100%; height: 100%; display: block; }
+.card .title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.empty {
+  text-align: center;
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 2rem;
+}
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  color: var(--ink-soft);
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Isabella's Kitchen</h1>
+    <div class="tag">A little collection of recipes worth keeping.</div>
+    <input class="search" id="search" type="search" placeholder="Search recipes…" aria-label="Search recipes">
+  </header>
+
+  <div id="content">
+    <div class="empty">Loading recipes…</div>
+  </div>
+
+  <footer>made with love · <a href="https://github.com/vibecodegod/boonies-bakery" style="color: inherit;">source</a></footer>
+</main>
+
+<script>
+const CATEGORY_LABELS = {
+  sweet: "Sweet",
+  savory: "Savory",
+  sauce: "Sauces & Dressings",
+  side: "Sides",
+  drink: "Drinks",
+};
+
+const state = { recipes: [], filter: "" };
+
+async function load() {
+  try {
+    const res = await fetch("recipes/_manifest.json");
+    if (!res.ok) throw new Error(res.statusText);
+    state.recipes = await res.json();
+    render();
+  } catch (e) {
+    document.getElementById("content").innerHTML =
+      `<div class="empty">Couldn't load recipes: ${e.message}</div>`;
+  }
+}
+
+function render() {
+  const q = state.filter.trim().toLowerCase();
+  const filtered = q
+    ? state.recipes.filter(r => r.title.toLowerCase().includes(q))
+    : state.recipes;
+
+  if (filtered.length === 0) {
+    document.getElementById("content").innerHTML =
+      `<div class="empty">No recipes match "${q}".</div>`;
+    return;
+  }
+
+  const groups = {};
+  for (const r of filtered) {
+    const cat = r.category || "other";
+    (groups[cat] ||= []).push(r);
+  }
+
+  const order = ["sweet", "savory", "sauce", "side", "drink"];
+  const cats = Object.keys(groups).sort((a, b) => {
+    const ai = order.indexOf(a), bi = order.indexOf(b);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  });
+
+  let html = "";
+  for (const cat of cats) {
+    const label = CATEGORY_LABELS[cat] || cat[0].toUpperCase() + cat.slice(1);
+    html += `<h2 class="category">${label}</h2><div class="grid">`;
+    for (const r of groups[cat].sort((a, b) => a.title.localeCompare(b.title))) {
+      html += `<a class="card" href="recipe-shell.html#${encodeURIComponent(r.id)}">
+        <div class="icon">${r.icon || ""}</div>
+        <div class="title">${escapeHtml(r.title)}</div>
+      </a>`;
+    }
+    html += `</div>`;
+  }
+  document.getElementById("content").innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+document.getElementById("search").addEventListener("input", e => {
+  state.filter = e.target.value;
+  render();
+});
+
+load();
+</script>
+</body>
+</html>
