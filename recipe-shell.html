@@ -246,7 +246,7 @@ section { margin: clamp(36px, 6vw, 64px) 0; }
   transform: rotate(0.3deg);
   padding: clamp(10px, 2vw, 14px) clamp(14px, 4vw, 22px);
 }
-.tagline-box:empty, .tagline-box[hidden] { display: none; }
+.tagline-box:empty, .tagline-box[hidden], .awards-list[hidden], .awards-list:empty { display: none; }
 .awards-list li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
 .awards-list li strong { font-family: 'Fraunces', serif; font-weight: 600; color: var(--terra-deep); }
 .award-medal {
@@ -667,8 +667,8 @@ li.braid-section-slot { list-style: none; margin: 0; padding: 0; }
 .simple-ingredients .conv-option { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 10px; background: var(--paper); border: 1.5px solid rgba(126, 74, 46, 0.18); border-radius: 10px; font-size: 0.88rem; }
 .simple-ingredients .conv-option .conv-label { color: var(--ink-soft); font-style: italic; }
 .simple-ingredients .conv-option .conv-value { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--terra-deep); font-weight: 600; }
-.simple-ingredients .swap-item { cursor: default; }
-.simple-ingredients .swap-item:hover { transform: none; background: transparent; border-color: transparent; }
+.simple-steps .step-ing { cursor: pointer; transition: transform 0.15s var(--bounce), background 0.15s; }
+.simple-steps .step-ing:hover { transform: translateY(-1px); background: rgba(244, 220, 154, 0.65); }
 
 .simple-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
 .simple-steps li { counter-increment: step; display: grid; grid-template-columns: 56px 56px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--paper); border: 2.5px solid rgba(126, 74, 46, 0.18); border-radius: 22px; padding: clamp(14px, 3vw, 18px); box-shadow: var(--shadow); }
@@ -3110,10 +3110,9 @@ function decorateStepText(text) {
       const iconSvg = SVG.ing[c.kb.icon] || '';
       const activeSwap = simpleState.swaps[c.kb.name];
       if (activeSwap) {
-        // Show the swap inline, with the original struck-through next to it.
-        out += `<span class="step-ing step-ing-swapped" title="Swapped from ${c.str}">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${activeSwap.name}</span><span class="step-ing-was">(was ${c.str})</span></span>`;
+        out += `<span class="step-ing step-ing-swapped" data-kb="${c.kb.name}" title="Tap to change swap (was ${c.str})">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${activeSwap.name}</span><span class="step-ing-was">(was ${c.str})</span></span>`;
       } else {
-        out += `<span class="step-ing">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${c.str}</span></span>`;
+        out += `<span class="step-ing" data-kb="${c.kb.name}" title="Tap to swap or convert ${c.kb.name}">${iconSvg ? `<span class="step-ing-icon" aria-hidden="true">${iconSvg}</span>` : ''}<span class="step-ing-name">${c.str}</span></span>`;
       }
     } else {
       out += `<span class="time-chip">${c.str}</span>`;
@@ -3143,6 +3142,31 @@ function renderSimpleSteps(steps) {
     const iconSvg = SVG.step[iconKey] || SVG.step.generic;
     li.innerHTML = `<span class="step-icon" aria-hidden="true">${iconSvg}</span><div class="step-text">${sub}${decorateStepText(text)}</div>`;
     ol.appendChild(li);
+  });
+  // Tapping an inline ingredient pill scrolls to that ingredient card and
+  // opens its swap panel — quick gateway to substitutions from the steps.
+  ol.querySelectorAll('.step-ing[data-kb]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const kbName = pill.dataset.kb;
+      const card = [...document.querySelectorAll('#simpleIngList > li')]
+        .find(li => {
+          const t = li.querySelector('.ing-title')?.textContent.trim().toLowerCase();
+          return t === kbName.toLowerCase();
+        });
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const swapBtn = card.querySelector('.swap-button');
+      const panel = swapBtn && document.getElementById(swapBtn.getAttribute('aria-controls'));
+      if (panel && !panel.classList.contains('open')) {
+        panel.classList.add('open');
+        swapBtn.setAttribute('aria-expanded', 'true');
+      }
+      // brief highlight pulse on the target card
+      card.animate([
+        { boxShadow: '0 0 0 0 rgba(156, 94, 94, 0.6)' },
+        { boxShadow: '0 0 0 14px rgba(156, 94, 94, 0)' }
+      ], { duration: 700, easing: 'ease-out' });
+    });
   });
 }
 
