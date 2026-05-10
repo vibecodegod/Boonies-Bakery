@@ -1,4 +1,4 @@
-# Isabella's Kitchen — Recipe Shell
+# Boonie's Bakery — Recipe Shell
 
 `recipe-shell.html` is a reusable application chrome. It loads a recipe content file (`recipes/<id>.html`) via the URL hash, e.g. `recipe-shell.html#alex-challah`, and renders it.
 
